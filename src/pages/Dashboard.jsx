@@ -5,6 +5,7 @@ import StudentDashboard from "./StudentDashboard";
 import LandlordDashboard from "./LandlordDashboard";
 import AdminDashboard from "./AdminDashboard";
 import LandlordVerification from "./LandlordVerification";
+import Ico from "../components/Ico";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -105,10 +106,10 @@ function PendingApprovalScreen({ onLogout }) {
   return (
     <div style={pendingPage}>
       <div style={pendingCard}>
-        <div style={pendingLogo}>🏠 <span style={{ color: "#0f766e" }}>UniCrib</span></div>
+        <div style={pendingLogo}><Ico e="🏠" /> <span style={{ color: "#0f766e" }}>UniCrib</span></div>
 
         <div style={clockWrap}>
-          <span style={{ fontSize: "40px" }}>🕐</span>
+          <span style={{ fontSize: "40px" }}><Ico e="🕐" /></span>
         </div>
 
         <h1 style={pendingTitle}>Verification Under Review</h1>
@@ -125,14 +126,14 @@ function PendingApprovalScreen({ onLogout }) {
         </div>
 
         <div style={infoBox}>
-          <span style={{ fontSize: "18px" }}>💡</span>
+          <span style={{ fontSize: "18px" }}><Ico e="💡" /></span>
           <p style={{ margin: 0, fontSize: "13px", color: "#92400e" }}>
             This page will automatically unlock as soon as your account is approved — no need to refresh.
           </p>
         </div>
 
         <button style={logoutBtn} onClick={handleLogout}>
-          🚪 Log out
+          <Ico e="🚪" /> Log out
         </button>
       </div>
     </div>
@@ -140,7 +141,7 @@ function PendingApprovalScreen({ onLogout }) {
 }
 
 function Step({ done, wait, lock, label }) {
-  const icon   = done ? "✅" : wait ? "⏳" : "🔒";
+  const icon   = done ? <Ico e="✅" /> : wait ? <Ico e="⏳" /> : <Ico e="🔒" />;
   const color  = done ? "#16a34a" : wait ? "#d97706" : "#9ca3af";
   const bg     = done ? "#f0fdf4" : wait ? "#fffbeb" : "#f9fafb";
   const border = done ? "#bbf7d0" : wait ? "#fde68a" : "#e5e7eb";

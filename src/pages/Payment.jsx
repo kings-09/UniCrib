@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import { useState, useEffect, useRef } from "react";
+import Ico from "../components/Ico";
 
 const METHODS = [
   {
@@ -203,7 +204,7 @@ export default function Payment() {
     return (
       <div style={S.page}>
         <div style={S.card}>
-          <div style={S.successIcon}>✅</div>
+          <div style={S.successIcon}><Ico e="✅" /></div>
           <h2 style={S.cardTitle}>Payment Confirmed!</h2>
           <p style={S.cardSub}>
             Your deposit of <strong>${depositAmount}</strong> for{" "}
@@ -212,7 +213,7 @@ export default function Payment() {
           <div style={S.successDetails}>
             <Row label="Amount paid"     value={`$${depositAmount}`} />
             <Row label="Property"        value={propertyTitle} />
-            <Row label="Booking status"  value="✅ Confirmed" />
+            <Row label="Booking status"  value="Confirmed" />
           </div>
           <p style={S.successNote}>
             The landlord has been notified. You will receive move-in instructions shortly.
@@ -230,7 +231,7 @@ export default function Payment() {
     return (
       <div style={S.page}>
         <div style={S.card}>
-          <div style={S.failIcon}>❌</div>
+          <div style={S.failIcon}><Ico e="❌" /></div>
           <h2 style={S.cardTitle}>Payment Failed</h2>
           <p style={S.cardSub}>{error || "The payment was not completed."}</p>
           <button style={S.primaryBtn} onClick={() => { setStage("form"); setError(""); }}>
@@ -250,7 +251,7 @@ export default function Payment() {
       <div style={S.page}>
         <div style={S.card}>
           <div style={S.awaitingIcon}>
-            {selectedMethod?.icon || "📱"}
+            {selectedMethod?.icon || <Ico e="📱" />}
           </div>
           <h2 style={S.cardTitle}>Awaiting Payment</h2>
           <p style={S.cardSub}>
@@ -259,7 +260,7 @@ export default function Payment() {
           </p>
 
           <div style={S.instructionBox}>
-            <p style={S.instructionTitle}>📋 Instructions</p>
+            <p style={S.instructionTitle}><Ico e="📋" /> Instructions</p>
             <p style={S.instructionText}>{instructions}</p>
           </div>
 
@@ -301,7 +302,7 @@ export default function Payment() {
         {/* Header */}
         <div style={S.header}>
           <button style={S.backBtn} onClick={() => navigate("/dashboard")}>← Back</button>
-          <span style={S.logo}>🏠 UniCrib</span>
+          <span style={S.logo}><Ico e="🏠" /> UniCrib</span>
           <span />
         </div>
 
@@ -383,7 +384,7 @@ export default function Payment() {
 
         {/* Error */}
         {error && (
-          <div style={S.errorBox}>⚠ {error}</div>
+          <div style={S.errorBox}><Ico e="⚠" /> {error}</div>
         )}
 
         {/* Pay button */}
@@ -398,7 +399,7 @@ export default function Payment() {
         </button>
 
         <p style={S.secureNote}>
-          🔒 Payments processed securely via Paynow Zimbabwe
+          <Ico e="🔒" /> Payments processed securely via Paynow Zimbabwe
         </p>
       </div>
     </div>

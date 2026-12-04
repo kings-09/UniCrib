@@ -4,19 +4,20 @@ import { supabase } from "../supabaseClient";
 import { useNavigate, useLocation } from "react-router-dom";
 import { CameraCapture } from "./LandlordVerification";
 import L from "leaflet";
+import Ico from "../components/Ico";
 
 const AMENITIES = [
-  { key: "wifi",      label: "WiFi",          icon: "📶" },
-  { key: "water",     label: "Water",          icon: "💧" },
-  { key: "electric",  label: "Electricity",    icon: "⚡" },
-  { key: "kitchen",   label: "Kitchen",        icon: "🍳" },
-  { key: "laundry",   label: "Laundry",        icon: "🧺" },
-  { key: "parking",   label: "Parking",        icon: "🚗" },
-  { key: "security",  label: "Security",       icon: "🔒" },
-  { key: "furnished", label: "Furnished",      icon: "🛋️" },
-  { key: "garden",    label: "Garden",         icon: "🌿" },
-  { key: "ac",        label: "Air Con",        icon: "❄️" },
-  { key: "pool",      label: "Pool",           icon: "🏊" },
+  { key: "wifi",      label: "WiFi",          icon: <Ico e="📶" /> },
+  { key: "water",     label: "Water",          icon: <Ico e="💧" /> },
+  { key: "electric",  label: "Electricity",    icon: <Ico e="⚡" /> },
+  { key: "kitchen",   label: "Kitchen",        icon: <Ico e="🍳" /> },
+  { key: "laundry",   label: "Laundry",        icon: <Ico e="🧺" /> },
+  { key: "parking",   label: "Parking",        icon: <Ico e="🚗" /> },
+  { key: "security",  label: "Security",       icon: <Ico e="🔒" /> },
+  { key: "furnished", label: "Furnished",      icon: <Ico e="🛋" /> },
+  { key: "garden",    label: "Garden",         icon: <Ico e="🌿" /> },
+  { key: "ac",        label: "Air Con",        icon: <Ico e="❄" /> },
+  { key: "pool",      label: "Pool",           icon: <Ico e="🏊" /> },
 ];
 
 const PROPERTY_TYPES = [
@@ -283,7 +284,7 @@ export default function AddProperty() {
         <button style={S.backLink} onClick={() => navigate("/dashboard")}>
           <span style={S.backArrow}>←</span> Dashboard
         </button>
-        <span style={S.topBarLogo}>🏠 {isEdit ? "Edit Property" : "Add Property"}</span>
+        <span style={S.topBarLogo}><Ico e="🏠" /> {isEdit ? "Edit Property" : "Add Property"}</span>
         <div style={S.topBarRight}>
           <span style={S.stepCounter}>{step} / {STEPS.length}</span>
         </div>
@@ -310,7 +311,7 @@ export default function AddProperty() {
                     ...S.stepDot,
                     ...(done ? S.stepDotDone : active ? S.stepDotActive : {}),
                   }}>
-                    {done ? "✓" : n}
+                    {done ? <Ico e="✓" /> : n}
                   </div>
                   <div style={{ flex: 1 }}>
                     <p style={{ ...S.stepName, ...(active ? { color: "#1a1a2e" } : {}) }}>{label}</p>
@@ -322,11 +323,11 @@ export default function AddProperty() {
             })}
 
             <div style={S.tipBox}>
-              <p style={S.tipHead}>💡 Quick tips</p>
-              <p style={S.tipItem}>✓ Use natural light for photos</p>
-              <p style={S.tipItem}>✓ Mention nearby landmarks</p>
-              <p style={S.tipItem}>✓ Set a competitive price</p>
-              <p style={S.tipItem}>✓ Pin the exact entrance</p>
+              <p style={S.tipHead}><Ico e="💡" /> Quick tips</p>
+              <p style={S.tipItem}><Ico e="✓" /> Use natural light for photos</p>
+              <p style={S.tipItem}><Ico e="✓" /> Mention nearby landmarks</p>
+              <p style={S.tipItem}><Ico e="✓" /> Set a competitive price</p>
+              <p style={S.tipItem}><Ico e="✓" /> Pin the exact entrance</p>
             </div>
           </div>
         </aside>
@@ -369,9 +370,9 @@ export default function AddProperty() {
                 <Field label="Who is this property for? *">
                   <div style={S.typeGrid}>
                     {[
-                      { value: "girls_only", label: "👧 Girls Only" },
-                      { value: "boys_only",  label: "👦 Boys Only"  },
-                      { value: "mixed",      label: "🤝 Mixed"       },
+                      { value: "girls_only", label: "Girls Only" },
+                      { value: "boys_only",  label: "Boys Only"  },
+                      { value: "mixed",      label: "Mixed"       },
                     ].map(opt => (
                       <button key={opt.value} type="button"
                         style={{ ...S.typeChip, ...(genderPolicy === opt.value ? S.typeChipActive : {}) }}
@@ -450,14 +451,14 @@ export default function AddProperty() {
                         <span style={{ ...S.amenityLabel, ...(on ? { color: "#1a1a2e" } : {}) }}>
                           {a.label}
                         </span>
-                        {on && <span style={S.amenityTick}>✓</span>}
+                        {on && <span style={S.amenityTick}><Ico e="✓" /></span>}
                       </button>
                     );
                   })}
                 </div>
                 {amenities.length === 0 && (
                   <div style={S.amenityWarning}>
-                    ⚠ Select at least one amenity to continue
+                    <Ico e="⚠" /> Select at least one amenity to continue
                   </div>
                 )}
               </div>
@@ -476,7 +477,7 @@ export default function AddProperty() {
                       onKeyDown={e => e.key === "Enter" && handleFindLocation()}
                     />
                     <button type="button" style={S.findBtn} onClick={handleFindLocation}>
-                      📍 Find
+                      <Ico e="📍" /> Find
                     </button>
                   </div>
                   <p style={S.mapHint}>Or click directly on the map to drop a pin</p>
@@ -504,7 +505,7 @@ export default function AddProperty() {
 
                 {location2 ? (
                   <div style={S.pinConfirm}>
-                    <span style={{ fontSize: "18px" }}>📍</span>
+                    <span style={{ fontSize: "18px" }}><Ico e="📍" /></span>
                     <div>
                       <p style={{ margin: 0, fontWeight: 700, color: "#166534" }}>Location pinned!</p>
                       <p style={{ margin: 0, fontSize: "12px", color: "#4ade80" }}>
@@ -514,7 +515,7 @@ export default function AddProperty() {
                   </div>
                 ) : (
                   <div style={S.pinMissing}>
-                    <span>📍</span> Click the map or use Find to pin your property location
+                    <span><Ico e="📍" /></span> Click the map or use Find to pin your property location
                   </div>
                 )}
               </div>
@@ -540,13 +541,13 @@ export default function AddProperty() {
                 {existingUrls.length > 0 && (
                   <div>
                     <p style={{ margin: "0 0 8px", fontSize: "12px", fontWeight: 700, color: "#6b7280" }}>
-                      CURRENT PHOTOS — click ✕ to remove
+                      CURRENT PHOTOS — click <Ico e="✕" /> to remove
                     </p>
                     <div style={S.previewGrid}>
                       {existingUrls.map((src, i) => (
                         <div key={i} style={S.previewItem}>
                           <img src={src} alt="" style={S.previewImg} />
-                          <button type="button" style={S.removeBtn} onClick={() => removeExistingUrl(i)}>✕</button>
+                          <button type="button" style={S.removeBtn} onClick={() => removeExistingUrl(i)}><Ico e="✕" /></button>
                           {i === 0 && images.length === 0 && <span style={S.coverBadge}>Cover</span>}
                         </div>
                       ))}
@@ -557,7 +558,7 @@ export default function AddProperty() {
                 {/* Upload zone */}
                 <label style={{ ...S.uploadZone, ...((existingUrls.length + images.length) > 0 ? S.uploadZoneSmall : {}) }}>
                   <input type="file" multiple accept="image/*" onChange={handleImages} style={{ display: "none" }} />
-                  <span style={{ fontSize: "32px" }}>📷</span>
+                  <span style={{ fontSize: "32px" }}><Ico e="📷" /></span>
                   <span style={S.uploadLabel}>
                     {(existingUrls.length + images.length) === 0 ? "Click to upload photos" : "Add more photos"}
                   </span>
@@ -574,7 +575,7 @@ export default function AddProperty() {
                       {previews.map((src, i) => (
                         <div key={i} style={S.previewItem}>
                           <img src={src} alt="" style={S.previewImg} />
-                          <button type="button" style={S.removeBtn} onClick={() => removeImage(i)}>✕</button>
+                          <button type="button" style={S.removeBtn} onClick={() => removeImage(i)}><Ico e="✕" /></button>
                           {existingUrls.length === 0 && i === 0 && <span style={S.coverBadge}>Cover</span>}
                         </div>
                       ))}
@@ -584,12 +585,12 @@ export default function AddProperty() {
 
                 {(existingUrls.length + images.length) < 3 && (existingUrls.length + images.length) > 0 && (
                   <div style={S.photoWarning}>
-                    ⚠ Add {3 - existingUrls.length - images.length} more photo{(3 - existingUrls.length - images.length) > 1 ? "s" : ""} to continue
+                    <Ico e="⚠" /> Add {3 - existingUrls.length - images.length} more photo{(3 - existingUrls.length - images.length) > 1 ? "s" : ""} to continue
                   </div>
                 )}
                 {(existingUrls.length + images.length) === 0 && (
                   <div style={S.photoWarning}>
-                    ⚠ At least 3 photos are required
+                    <Ico e="⚠" /> At least 3 photos are required
                   </div>
                 )}
               </div>
@@ -607,14 +608,14 @@ export default function AddProperty() {
                     "Agreement of sale",
                   ].map(opt => (
                     <div key={opt} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px", borderRadius: "8px", background: "#e6f4f1", fontSize: "13px", color: "#4c1d95" }}>
-                      <span style={{ fontWeight: 700 }}>✓</span> {opt}
+                      <span style={{ fontWeight: 700 }}><Ico e="✓" /></span> {opt}
                     </div>
                   ))}
                 </div>
 
                 <CameraCapture
                   label="Proof of Ownership"
-                  icon="📄"
+                  icon={<Ico e="📄" />}
                   photo={ownershipPhoto}
                   onCapture={(blob, url) => { setOwnershipFile(blob); setOwnershipPhoto(url); }}
                   onRetake={() => { setOwnershipFile(null); setOwnershipPhoto(null); }}
@@ -627,14 +628,14 @@ export default function AddProperty() {
                 />
 
                 <div style={{ background: "#fffbeb", border: "1px solid #fde68a", borderRadius: "10px", padding: "10px 14px", fontSize: "13px", color: "#92400e", fontWeight: 600 }}>
-                  ⚠ File uploads not accepted — photo must be taken live using your camera.
+                  <Ico e="⚠" /> File uploads not accepted — photo must be taken live using your camera.
                 </div>
               </div>
             )}
             {/* ── ERROR ── */}
             {error && (
               <div style={S.errorBox}>
-                <span>⚠</span> {error}
+                <span><Ico e="⚠" /></span> {error}
               </div>
             )}
 
@@ -654,7 +655,7 @@ export default function AddProperty() {
                   onClick={handleSubmit}
                   disabled={loading}
                 >
-                  {loading ? "Saving…" : isEdit ? "💾 Save & Resubmit" : "🏠 Submit Listing"}
+                  {loading ? "Saving…" : isEdit ? "Save & Resubmit" : "Submit Listing"}
                 </button>
               )}
             </div>
@@ -681,7 +682,7 @@ function SuccessScreen({ isEdit, onBack }) {
   return (
     <div style={S.successPage}>
       <div style={S.successCard}>
-        <div style={S.successIcon}>🏠</div>
+        <div style={S.successIcon}><Ico e="🏠" /></div>
         <h2 style={S.successTitle}>{isEdit ? "Changes Saved!" : "Listing Submitted!"}</h2>
         <p style={S.successSub}>
           {isEdit
@@ -695,7 +696,7 @@ function SuccessScreen({ isEdit, onBack }) {
             : ["Property details saved", "Photos uploaded successfully", "Pending admin approval"]
           ).map(item => (
             <div key={item} style={S.successCheck}>
-              <span style={S.successCheckIcon}>✓</span>
+              <span style={S.successCheckIcon}><Ico e="✓" /></span>
               <span style={{ fontSize: "14px", color: "#374151" }}>{item}</span>
             </div>
           ))}
@@ -718,7 +719,6 @@ function Field({ label, children }) {
 
 /* ── Styles ── */
 const PURPLE  = "#0f766e";
-const PURPLE2 = "#115e59";
 const DARK    = "#1a1a2e";
 
 const S = {

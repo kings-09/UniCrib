@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { supabase } from "../supabaseClient";
+import Ico from "../components/Ico";
 
 export default function Login() {
   const navigate  = useNavigate();
@@ -73,7 +74,7 @@ export default function Login() {
       {/* ── LEFT PANEL ── */}
       <div style={S.leftPanel}>
         <div style={S.leftContent}>
-          <div style={S.leftLogo}>🏠 UniCrib</div>
+          <div style={S.leftLogo}><Ico e="🏠" /> UniCrib</div>
           <h2 style={S.leftHeading}>Welcome back</h2>
           <p style={S.leftSub}>
             Log in to browse verified accommodation, track your bookings, and pay your deposit — all in one place.
@@ -110,14 +111,14 @@ export default function Login() {
           {/* success banner (from signup redirect) */}
           {success && (
             <div style={S.successBox}>
-              ✅ {success}
+              <Ico e="✅" /> {success}
             </div>
           )}
 
           {/* error */}
           {error && (
             <div style={S.errorBox}>
-              ⚠ {error}
+              <Ico e="⚠" /> {error}
             </div>
           )}
 
@@ -157,7 +158,7 @@ export default function Login() {
                   type="button"
                   onClick={() => setShowPw(p => !p)}
                 >
-                  {showPw ? "🙈" : "👁"}
+                  {showPw ? <Ico e="🙈" /> : <Ico e="👁" />}
                 </button>
               </div>
             </div>

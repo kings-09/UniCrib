@@ -3,6 +3,7 @@ import { supabase } from "../supabaseClient";
 import { useNavigate } from "react-router-dom";
 import { StatCard, sharedStyles as S } from "../components/DashboardShared";
 import LandlordVerification from "../pages/LandlordVerification";
+import Ico from "../components/Ico";
 
 function LandlordDashboard({ user }) {
   const [properties,   setProperties]   = useState([]);
@@ -225,14 +226,14 @@ function LandlordDashboard({ user }) {
         {/* Sidebar */}
         <aside className={`ll-sidebar${sidebarOpen ? " open" : ""}`} style={S.sidebar}>
           <div style={S.sidebarLogo}>
-            <span style={S.logoIcon}>🏠</span>
+            <span style={S.logoIcon}><Ico e="🏠" /></span>
             <span style={S.logoText}>UniCrib</span>
           </div>
           <nav style={S.navMenu}>
             {[
-              { key: "properties", icon: "🏠", label: "My Properties" },
-              { key: "requests",   icon: "📋", label: "Booking Requests" },
-              { key: "verify",     icon: "🛡",  label: "Verify Identity" },
+              { key: "properties", icon: <Ico e="🏠" />, label: "My Properties" },
+              { key: "requests",   icon: <Ico e="📋" />, label: "Booking Requests" },
+              { key: "verify",     icon: <Ico e="🛡" />,  label: "Verify Identity" },
             ].map(({ key, icon, label }) => (
               <button
                 key={key}
@@ -253,14 +254,14 @@ function LandlordDashboard({ user }) {
               }}
               onClick={() => { navigate("/add-property"); setSidebarOpen(false); }}
             >
-              <span style={S.navIcon}>➕</span> Add Property
+              <span style={S.navIcon}><Ico e="➕" /></span> Add Property
             </button>
           </nav>
           <button
             style={S.logoutBtn}
             onClick={async () => { await supabase.auth.signOut(); navigate("/login"); }}
           >
-            🚪 Logout
+            <Ico e="🚪" /> Logout
           </button>
         </aside>
 
@@ -269,10 +270,10 @@ function LandlordDashboard({ user }) {
           {/* Mobile header with hamburger */}
           <div className="ll-mobile-header">
             <button className="ll-hamburger" onClick={() => setSidebarOpen(true)}>
-              ☰
+              <Ico e="☰" />
             </button>
             <div>
-              <h1>Landlord Dashboard 🏠</h1>
+              <h1>Landlord Dashboard</h1>
               <p>Manage your properties and bookings</p>
             </div>
           </div>
@@ -280,17 +281,17 @@ function LandlordDashboard({ user }) {
           {/* Desktop header */}
           <div className="ll-desktop-header" style={S.headerBanner}>
             <div>
-              <h1 style={S.greetingTitle}>Landlord Dashboard 🏠</h1>
+              <h1 style={S.greetingTitle}>Landlord Dashboard</h1>
               <p style={S.greetingSub}>Manage your properties and booking requests</p>
             </div>
           </div>
 
           <div style={S.tabContent}>
             <div style={S.statsGrid}>
-              <StatCard icon="🏠" label="Total Properties"  value={properties.length}                                    color="#e6f4f1" />
-              <StatCard icon="🔴" label="Full Properties"   value={properties.filter(p => p.is_full).length}            color="#fee2e2" />
-              <StatCard icon="📋" label="Pending Requests"  value={requests.filter(r => r.status === "pending").length} color="#fef3c7" />
-              <StatCard icon="✅" label="Approved"          value={properties.filter(p => p.is_approved).length}        color="#dcfce7" />
+              <StatCard icon={<Ico e="🏠" />} label="Total Properties"  value={properties.length}                                    color="#e6f4f1" />
+              <StatCard icon={<Ico e="🔴" />} label="Full Properties"   value={properties.filter(p => p.is_full).length}            color="#fee2e2" />
+              <StatCard icon={<Ico e="📋" />} label="Pending Requests"  value={requests.filter(r => r.status === "pending").length} color="#fef3c7" />
+              <StatCard icon={<Ico e="✅" />} label="Approved"          value={properties.filter(p => p.is_approved).length}        color="#dcfce7" />
             </div>
 
             {activeTab === "properties" && (
@@ -324,7 +325,7 @@ function LandlordDashboard({ user }) {
                           <h4 style={{ margin: "0 0 4px" }}>{property.title}</h4>
                           <p style={{ color: "#0f766e", fontWeight: 700, margin: "0 0 4px" }}>${property.price}/mo</p>
                           <p style={{ fontSize: "13px", color: property.is_approved ? "#16a34a" : "#f59e0b", margin: 0 }}>
-                            {property.is_approved ? "✅ Approved" : "⏳ Pending Approval"}
+                            {property.is_approved ? "Approved" : "⏳ Pending Approval"}
                           </p>
                         </div>
                       )}
@@ -430,7 +431,7 @@ export function ContactHelp() {
         onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
         title="Help & Contact"
       >
-        💬
+        <Ico e="💬" />
       </button>
 
       {open && (
@@ -454,7 +455,7 @@ export function ContactHelp() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
               <div>
                 <h3 style={{ margin: "0 0 4px", fontSize: "18px", fontWeight: 900, color: "#111827" }}>
-                  💬 Help & Contact
+                  <Ico e="💬" /> Help & Contact
                 </h3>
                 <p style={{ margin: 0, fontSize: "13px", color: "#9ca3af" }}>
                   We usually respond within a few hours
@@ -463,7 +464,7 @@ export function ContactHelp() {
               <button
                 onClick={() => setOpen(false)}
                 style={{ background: "none", border: "none", fontSize: "18px", cursor: "pointer", color: "#9ca3af", padding: "0" }}
-              >✕</button>
+              ><Ico e="✕" /></button>
             </div>
 
             <div style={{
@@ -475,10 +476,10 @@ export function ContactHelp() {
               </p>
               <a href="tel:+263786206633"
                 style={{ display: "flex", alignItems: "center", gap: "8px", color: "#111827", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
-                📞 +263 78 620 6633
+                <Ico e="📞" /> +263 78 620 6633
               </a>
               <a href="mailto:kinglevchanda@gmail.com" style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0f766e", textDecoration: "none", fontSize: "14px", fontWeight: 600, wordBreak: "break-all" }}>
-                ✉️ kinglevchanda@gmail.com
+                <Ico e="✉" /> kinglevchanda@gmail.com
               </a>
             </div>
 
@@ -522,7 +523,7 @@ export function ContactHelp() {
                     fontWeight: 800, fontSize: "15px", cursor: message.trim() ? "pointer" : "not-allowed",
                   }}
                 >
-                  {sending ? "Sending…" : "Send Message 🚀"}
+                  {sending ? "Sending…" : "Send Message "}
                 </button>
               </>
             ) : (
@@ -530,7 +531,7 @@ export function ContactHelp() {
                 textAlign: "center", padding: "24px 0",
                 display: "flex", flexDirection: "column", alignItems: "center", gap: "10px",
               }}>
-                <span style={{ fontSize: "40px" }}>✅</span>
+                <span style={{ fontSize: "40px" }}><Ico e="✅" /></span>
                 <p style={{ margin: 0, fontWeight: 800, color: "#111827", fontSize: "16px" }}>Message sent!</p>
                 <p style={{ margin: 0, fontSize: "13px", color: "#9ca3af" }}>We'll get back to you soon.</p>
               </div>

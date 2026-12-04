@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "../supabaseClient";
 import { useNavigate, Link } from "react-router-dom";
+import Ico from "../components/Ico";
 
 const INSTITUTIONS = [
   "Harare Institute of Technology (HIT)",
@@ -24,7 +25,7 @@ export default function Signup() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // ✅ FIX 1: Guard against React StrictMode double-invocation
+  //  FIX 1: Guard against React StrictMode double-invocation
   const submitting = useRef(false);
 
   /* ── step 1 ── */
@@ -208,13 +209,13 @@ export default function Signup() {
       {/* left panel */}
       <div style={S.leftPanel}>
         <div style={S.leftContent}>
-          <div style={S.leftLogo}>🏠 UniCrib</div>
+          <div style={S.leftLogo}><Ico e="🏠" /> UniCrib</div>
           <h2 style={S.leftHeading}>Find your perfect student home in Harare</h2>
           <p style={S.leftSub}>Verified listings · Campus proximity · Secure payments</p>
           <div style={S.leftBullets}>
             {["200+ verified properties", "Near HIT, UZ, BTTC & more", "Book & pay fully online", "Real student reviews"].map(b => (
               <div key={b} style={S.leftBullet}>
-                <span style={S.leftBulletDot}>✓</span>
+                <span style={S.leftBulletDot}><Ico e="✓" /></span>
                 <span>{b}</span>
               </div>
             ))}
@@ -236,7 +237,7 @@ export default function Signup() {
               return (
                 <div key={label} style={S.progressItem}>
                   <div style={{ ...S.progressCircle, ...(done ? S.progressDone : current ? S.progressActive : {}) }}>
-                    {done ? "✓" : n}
+                    {done ? <Ico e="✓" /> : n}
                   </div>
                   <span style={{ ...S.progressLabel, ...(current ? S.progressLabelActive : {}) }}>{label}</span>
                   {i < totalSteps - 1 && <div style={{ ...S.progressLine, ...(done ? S.progressLineDone : {}) }} />}
@@ -266,7 +267,7 @@ export default function Signup() {
               <Field label="Password">
                 <div style={S.pwWrap}>
                   <input style={{ ...S.input, paddingRight: "44px" }} type={showPw ? "text" : "password"} placeholder="Min. 8 characters" value={password} onChange={e => setPassword(e.target.value)} />
-                  <button style={S.eyeBtn} onClick={() => setShowPw(p => !p)} type="button">{showPw ? "🙈" : "👁"}</button>
+                  <button style={S.eyeBtn} onClick={() => setShowPw(p => !p)} type="button">{showPw ? <Ico e="🙈" /> : <Ico e="👁" />}</button>
                 </div>
                 {password.length > 0 && <PasswordRequirements password={password} />}
               </Field>
@@ -276,7 +277,7 @@ export default function Signup() {
                 {confirm.length > 0 && (
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "4px" }}>
                     <span style={{ fontSize: "13px", fontWeight: 600, color: password === confirm ? "#16a34a" : "#dc2626" }}>
-                      {password === confirm ? "✓ Passwords match" : "✗ Passwords don't match yet"}
+                      {password === confirm ? "Passwords match" : "Passwords don't match yet"}
                     </span>
                   </div>
                 )}
@@ -288,7 +289,7 @@ export default function Signup() {
                     <button key={r} type="button"
                       style={{ ...S.roleBtn, ...(role === r ? S.roleBtnActive : {}) }}
                       onClick={() => setRole(r)}>
-                      {r === "student" ? "🎓 Student" : "🏠 Landlord"}
+                      {r === "student" ? "Student" : "Landlord"}
                     </button>
                   ))}
                 </div>
@@ -351,7 +352,7 @@ export default function Signup() {
                 <textarea style={{ ...S.input, minHeight: "72px", resize: "vertical" }} placeholder="Tell potential roommates a bit about yourself…" value={bio} onChange={e => setBio(e.target.value)} />
               </Field>
 
-              <p style={S.prefHeading}>🛋 Lifestyle preferences <span style={S.prefNote}>(used for roommate matching)</span></p>
+              <p style={S.prefHeading}><Ico e="🛋" /> Lifestyle preferences <span style={S.prefNote}>(used for roommate matching)</span></p>
 
               <div style={S.row3}>
                 <Field label="Sleep schedule">
@@ -403,7 +404,7 @@ export default function Signup() {
           )}
 
           {/* error */}
-          {error && <div style={S.errorBox}>⚠ {error}</div>}
+          {error && <div style={S.errorBox}><Ico e="⚠" /> {error}</div>}
 
           {/* actions */}
           <div style={S.btnRow}>
@@ -413,7 +414,7 @@ export default function Signup() {
             {step < totalSteps
               ? <button style={S.nextBtn} onClick={next} type="button">Continue →</button>
               : <button style={{ ...S.nextBtn, ...(loading ? S.nextBtnLoading : {}) }} onClick={handleSubmit} type="button" disabled={loading}>
-                  {loading ? "Creating account…" : "Create Account 🎉"}
+                  {loading ? "Creating account…" : "Create Account "}
                 </button>
             }
           </div>
@@ -461,7 +462,7 @@ function PasswordRequirements({ password }) {
               display: "flex", alignItems: "center", justifyContent: "center",
               transition: "all 0.2s",
             }}>
-              {ok && <span style={{ fontSize: "10px", color: "#16a34a", fontWeight: 900 }}>✓</span>}
+              {ok && <span style={{ fontSize: "10px", color: "#16a34a", fontWeight: 900 }}><Ico e="✓" /></span>}
             </div>
             <span style={{ fontSize: "13px", color: ok ? "#16a34a" : "#6b7280", fontWeight: ok ? 600 : 400, transition: "color 0.2s" }}>
               {rule.label}

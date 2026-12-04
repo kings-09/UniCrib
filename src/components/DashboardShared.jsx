@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import Ico from "./Ico";
 
 /* ── Responsive sidebar wrapper ───────────────────────────────────────── */
 export function ResponsiveSidebar({ children }) {
@@ -33,7 +34,7 @@ export function ResponsiveSidebar({ children }) {
         }}
         aria-label="Toggle menu"
       >
-        {open ? "✕" : "☰"}
+        {open ? <Ico e="✕" /> : <Ico e="☰" />}
       </button>
 
       {/* Backdrop */}
@@ -67,7 +68,7 @@ export function ResponsiveSidebar({ children }) {
             fontSize: "20px", cursor: "pointer", color: "#6b7280",
             marginBottom: "8px", padding: "4px 8px",
           }}
-        >✕</button>
+        ><Ico e="✕" /></button>
         {children}
       </aside>
     </>

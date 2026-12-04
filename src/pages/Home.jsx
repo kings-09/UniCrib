@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import Ico from "../components/Ico";
 
 const HERO_IMAGES = [
   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1400&auto=format&fit=crop&q=80",
@@ -9,32 +10,32 @@ const HERO_IMAGES = [
 
 const FEATURES = [
   {
-    icon: "🔍",
+    icon: <Ico e="🔍" />,
     title: "Smart Search",
     desc: "Filter by price, institution proximity, and availability — find the right place in seconds.",
   },
   {
-    icon: "📍",
+    icon: <Ico e="📍" />,
     title: "Near Your Campus",
     desc: "See properties within walking distance of HIT, UZ, BTTC and more Harare institutions.",
   },
   {
-    icon: "🛡️",
+    icon: <Ico e="🛡" />,
     title: "Verified Listings",
     desc: "Every property is reviewed and approved before going live. No scams, no surprises.",
   },
   {
-    icon: "💳",
+    icon: <Ico e="💳" />,
     title: "Secure Payments",
     desc: "Pay your deposit safely through our platform. Full payment history at your fingertips.",
   },
   {
-    icon: "👥",
+    icon: <Ico e="👥" />,
     title: "Roommate Matching",
     desc: "Find compatible flatmates studying at the same institution — coming soon.",
   },
   {
-    icon: "⭐",
+    icon: <Ico e="⭐" />,
     title: "Honest Reviews",
     desc: "Read real reviews from students who have lived there. Rate your own stay.",
   },
@@ -87,7 +88,7 @@ export default function Home() {
       {/* ── NAVBAR ── */}
       <nav style={S.nav}>
         <div style={S.navInner}>
-          <span style={S.navLogo}>🏠 UniCrib</span>
+          <span style={S.navLogo}><Ico e="🏠" /> UniCrib</span>
           <div style={S.navLinks}>
             <a href="#features" style={S.navLink}>Features</a>
             <a href="#listings" style={S.navLink}>Listings</a>
@@ -115,7 +116,7 @@ export default function Home() {
         ))}
         <div style={S.heroOverlay} />
         <div style={{ ...S.heroContent, opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(24px)", transition: "all 0.8s ease" }}>
-          <span style={S.heroBadge}>🎓 Built for students in Harare</span>
+          <span style={S.heroBadge}><Ico e="🎓" /> Built for students in Harare</span>
           <h1 style={S.heroTitle}>
             Find your perfect<br />student home
           </h1>
@@ -180,7 +181,7 @@ export default function Home() {
                 </div>
                 <div style={S.listingBody}>
                   <h3 style={S.listingTitle}>{l.title}</h3>
-                  <p style={S.listingDist}>📍 {l.dist}</p>
+                  <p style={S.listingDist}><Ico e="📍" /> {l.dist}</p>
                   <div style={S.listingFooter}>
                     <span style={S.listingPrice}>${l.price}<span style={S.listingPriceSub}>/mo</span></span>
                     <Link to="/signup">
@@ -231,7 +232,7 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer style={S.footer}>
-        <span style={S.footerLogo}>🏠 UniCrib</span>
+        <span style={S.footerLogo}><Ico e="🏠" /> UniCrib</span>
         <p style={S.footerText}>© {new Date().getFullYear()} UniCrib · Built for students in Harare, Zimbabwe</p>
       </footer>
     </div>

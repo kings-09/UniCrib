@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "../supabaseClient";
+import Ico from "../components/Ico";
 
 export default function LandlordVerification({ onVerified }) {
   const [status,    setStatus]    = useState(null);
@@ -73,10 +74,10 @@ export default function LandlordVerification({ onVerified }) {
   if (status === "verified") return (
     <div style={V.page}>
       <div style={V.successCard}>
-        <div style={V.successBadge}>✅</div>
+        <div style={V.successBadge}><Ico e="✅" /></div>
         <h2 style={V.successTitle}>Identity Verified</h2>
         <p style={V.successSub}>Your identity has been verified. You can list properties and accept bookings.</p>
-        <div style={V.verifiedPill}>🛡 Verified Landlord</div>
+        <div style={V.verifiedPill}><Ico e="🛡" /> Verified Landlord</div>
       </div>
     </div>
   );
@@ -84,12 +85,12 @@ export default function LandlordVerification({ onVerified }) {
   if (status === "pending") return (
     <div style={V.page}>
       <div style={V.pendingCard}>
-        <div style={{ fontSize: "52px", marginBottom: "16px" }}>🕐</div>
+        <div style={{ fontSize: "52px", marginBottom: "16px" }}><Ico e="🕐" /></div>
         <h2 style={V.pendingTitle}>Documents Under Review</h2>
         <p style={V.pendingSub}>Our team will review your documents within 24 hours.</p>
         <div style={V.pendingSteps}>
-          <div style={V.pendingStep}><span style={V.stepDone}>✓</span> National ID uploaded</div>
-          <div style={V.pendingStep}><span style={V.stepDone}>✓</span> Proof of residence uploaded</div>
+          <div style={V.pendingStep}><span style={V.stepDone}><Ico e="✓" /></span> National ID uploaded</div>
+          <div style={V.pendingStep}><span style={V.stepDone}><Ico e="✓" /></span> Proof of residence uploaded</div>
           <div style={V.pendingStep}><span style={V.stepPending}>⏳</span> Admin review in progress</div>
         </div>
       </div>
@@ -99,11 +100,11 @@ export default function LandlordVerification({ onVerified }) {
   if (status === "rejected") return (
     <div style={V.page}>
       <div style={V.rejectedCard}>
-        <div style={{ fontSize: "52px", marginBottom: "16px" }}>❌</div>
+        <div style={{ fontSize: "52px", marginBottom: "16px" }}><Ico e="❌" /></div>
         <h2 style={V.rejectedTitle}>Verification Rejected</h2>
         {note && <div style={V.rejectionNote}><p style={{ margin: "0 0 4px", fontWeight: 700, color: "#dc2626" }}>Reason:</p><p style={{ margin: 0, color: "#374151" }}>{note}</p></div>}
         <p style={V.pendingSub}>Please retake your photos and resubmit.</p>
-        <button style={V.retryBtn} onClick={() => { setStatus("unverified"); setStep(1); setIdPhoto(null); setPorPhoto(null); }}>🔄 Resubmit Documents</button>
+        <button style={V.retryBtn} onClick={() => { setStatus("unverified"); setStep(1); setIdPhoto(null); setPorPhoto(null); }}><Ico e="🔄" /> Resubmit Documents</button>
       </div>
     </div>
   );
@@ -117,7 +118,7 @@ export default function LandlordVerification({ onVerified }) {
           return (
             <div key={label} style={V.progressItem}>
               <div style={{ ...V.progressCircle, ...(step > n ? V.progressDone : step === n ? V.progressActive : {}) }}>
-                {step > n ? "✓" : n}
+                {step > n ? <Ico e="✓" /> : n}
               </div>
               <span className="verify-progress-label" style={{ ...V.progressLabel, ...(step === n ? { color: "#0f766e" } : {}) }}>{label}</span>
               {i < 3 && <div style={{ ...V.progressLine, ...(step > n ? V.progressLineDone : {}) }} />}
@@ -128,15 +129,15 @@ export default function LandlordVerification({ onVerified }) {
 
       {step === 1 && (
         <div style={V.card}>
-          <div style={V.introIcon}>🛡</div>
+          <div style={V.introIcon}><Ico e="🛡" /></div>
           <h2 style={V.cardTitle}>Identity Verification Required</h2>
           <p style={V.cardSub}>To protect students and maintain trust, all landlords must verify their identity before listing properties. Takes about 2 minutes.</p>
           <div style={V.requirementList}>
-            <div style={V.requirement}><div style={V.reqIcon}>🪪</div><div><p style={V.reqTitle}>National ID</p><p style={V.reqSub}>Your Zimbabwe National ID card — visible, well-lit, no blur</p></div></div>
-            <div style={V.requirement}><div style={V.reqIcon}>📄</div><div><p style={V.reqTitle}>Proof of Residence</p><p style={V.reqSub}>ZESA bill, water bill, or title deed — name and address must be visible</p></div></div>
+            <div style={V.requirement}><div style={V.reqIcon}><Ico e="🪪" /></div><div><p style={V.reqTitle}>National ID</p><p style={V.reqSub}>Your Zimbabwe National ID card — visible, well-lit, no blur</p></div></div>
+            <div style={V.requirement}><div style={V.reqIcon}><Ico e="📄" /></div><div><p style={V.reqTitle}>Proof of Residence</p><p style={V.reqSub}>ZESA bill, water bill, or title deed — name and address must be visible</p></div></div>
           </div>
           <div style={V.warningBox}>
-            <span style={{ fontSize: "20px" }}>📸</span>
+            <span style={{ fontSize: "20px" }}><Ico e="📸" /></span>
             <p style={{ margin: 0, fontSize: "14px", color: "#92400e" }}><strong>Camera only</strong> — live photos required. No uploads from storage.</p>
           </div>
           <button style={V.primaryBtn} onClick={() => setStep(2)}>Start Verification →</button>
@@ -145,15 +146,15 @@ export default function LandlordVerification({ onVerified }) {
 
       {step === 2 && (
         <div style={V.card}>
-          <h2 style={V.cardTitle}>📷 Take a Photo of Your National ID</h2>
+          <h2 style={V.cardTitle}><Ico e="📷" /> Take a Photo of Your National ID</h2>
           <p style={V.cardSub}>Place your National ID on a flat surface in good lighting. All text must be clearly visible.</p>
           <CameraCapture
-            label="National ID" icon="🪪" photo={idPhoto}
+            label="National ID" icon={<Ico e="🪪" />} photo={idPhoto}
             onCapture={(blob, url) => { setIdFile(blob); setIdPhoto(url); }}
             onRetake={() => { setIdFile(null); setIdPhoto(null); }}
             tips={["Lay ID flat on a dark surface", "Ensure all text is readable", "Avoid glare and shadows", "Include all 4 corners"]}
           />
-          {error && <div style={V.errorBox}>⚠ {error}</div>}
+          {error && <div style={V.errorBox}><Ico e="⚠" /> {error}</div>}
           <div style={V.btnRow}>
             <button style={V.backBtn} onClick={() => setStep(1)}>← Back</button>
             <button style={{ ...V.primaryBtn, flex: 1, ...(idPhoto ? {} : V.disabledBtn) }} disabled={!idPhoto} onClick={() => { setError(""); setStep(3); }}>Continue →</button>
@@ -163,19 +164,19 @@ export default function LandlordVerification({ onVerified }) {
 
       {step === 3 && (
         <div style={V.card}>
-          <h2 style={V.cardTitle}>📷 Take a Photo of Proof of Residence</h2>
+          <h2 style={V.cardTitle}><Ico e="📷" /> Take a Photo of Proof of Residence</h2>
           <p style={V.cardSub}>Use a ZESA bill, water bill, or title deed. Your <strong>full name and address</strong> must match your National ID.</p>
           <CameraCapture
-            label="Proof of Residence" icon="📄" photo={porPhoto}
+            label="Proof of Residence" icon={<Ico e="📄" />} photo={porPhoto}
             onCapture={(blob, url) => { setPorFile(blob); setPorPhoto(url); }}
             onRetake={() => { setPorFile(null); setPorPhoto(null); }}
             tips={["Full document must be visible", "Name and address must be readable", "Accepted: ZESA, water bill, title deed", "Must be issued within 3 months"]}
           />
-          {error && <div style={V.errorBox}>⚠ {error}</div>}
+          {error && <div style={V.errorBox}><Ico e="⚠" /> {error}</div>}
           <div style={V.btnRow}>
             <button style={V.backBtn} onClick={() => setStep(2)}>← Back</button>
             <button style={{ ...V.primaryBtn, flex: 1, ...(porPhoto && !uploading ? {} : V.disabledBtn) }} disabled={!porPhoto || uploading} onClick={handleSubmit}>
-              {uploading ? "Uploading…" : "Submit for Review ✓"}
+              {uploading ? "Uploading…" : "Submit for Review "}
             </button>
           </div>
         </div>
@@ -184,12 +185,12 @@ export default function LandlordVerification({ onVerified }) {
       {step === 4 && (
         <div style={V.card}>
           <div style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "56px", marginBottom: "16px" }}>🎉</div>
+            <div style={{ fontSize: "56px", marginBottom: "16px" }}><Ico e="🎉" /></div>
             <h2 style={V.cardTitle}>Documents Submitted!</h2>
             <p style={V.cardSub}>Your documents have been sent for review. You'll be able to list properties once verified — usually within 24 hours.</p>
             <div style={V.pendingSteps}>
-              <div style={V.pendingStep}><span style={V.stepDone}>✓</span> National ID photo taken</div>
-              <div style={V.pendingStep}><span style={V.stepDone}>✓</span> Proof of residence photo taken</div>
+              <div style={V.pendingStep}><span style={V.stepDone}><Ico e="✓" /></span> National ID photo taken</div>
+              <div style={V.pendingStep}><span style={V.stepDone}><Ico e="✓" /></span> Proof of residence photo taken</div>
               <div style={V.pendingStep}><span style={V.stepPending}>⏳</span> Awaiting admin review</div>
             </div>
           </div>
@@ -315,17 +316,17 @@ export function CameraCapture({ label, icon, photo, onCapture, onRetake, tips })
   return (
     <div style={C.wrap}>
       <div style={C.tipsCard}>
-        <p style={C.tipsTitle}>📋 Requirements</p>
+        <p style={C.tipsTitle}><Ico e="📋" /> Requirements</p>
         {tips.map((t, i) => (
-          <div key={i} style={C.tip}><span style={C.tipDot}>✓</span><span style={{ fontSize: "13px", color: "#374151" }}>{t}</span></div>
+          <div key={i} style={C.tip}><span style={C.tipDot}><Ico e="✓" /></span><span style={{ fontSize: "13px", color: "#374151" }}>{t}</span></div>
         ))}
       </div>
 
       {photo ? (
         <div style={C.previewWrap}>
           <img src={photo} alt={label} style={C.previewImg} />
-          <div style={C.previewOverlay}><span style={C.previewCheck}>✅ {label} captured</span></div>
-          <button style={C.retakeBtn} onClick={() => { onRetake(); setCamError(""); }}>🔄 Retake</button>
+          <div style={C.previewOverlay}><span style={C.previewCheck}><Ico e="✅" /> {label} captured</span></div>
+          <button style={C.retakeBtn} onClick={() => { onRetake(); setCamError(""); }}><Ico e="🔄" /> Retake</button>
         </div>
       ) : cameraOn ? (
         <div style={C.cameraWrap}>
@@ -342,11 +343,11 @@ export function CameraCapture({ label, icon, photo, onCapture, onRetake, tips })
             }}
           />
           <div style={C.viewfinder} />
-          {camError && <div style={C.camErrBox}>⚠ {camError}</div>}
+          {camError && <div style={C.camErrBox}><Ico e="⚠" /> {camError}</div>}
           <div style={C.cameraControls}>
-            <button style={C.flipBtn} onClick={flipCamera} title="Flip camera">🔄</button>
+            <button style={C.flipBtn} onClick={flipCamera} title="Flip camera"><Ico e="🔄" /></button>
             <button style={C.captureBtn} onClick={capture}><div style={C.captureInner} /></button>
-            <button style={C.cancelBtn} onClick={stopCamera}>✕</button>
+            <button style={C.cancelBtn} onClick={stopCamera}><Ico e="✕" /></button>
           </div>
           <p style={C.cameraHint}>Tap the white button to capture</p>
         </div>
@@ -355,8 +356,8 @@ export function CameraCapture({ label, icon, photo, onCapture, onRetake, tips })
           <div style={C.promptIcon}>{icon}</div>
           <h3 style={C.promptTitle}>Take a photo of your {label}</h3>
           <p style={C.promptSub}>Your device camera will open. No files from storage are accepted.</p>
-          {camError && <div style={C.errorBox}>⚠ {camError}</div>}
-          <button style={C.openCameraBtn} onClick={() => startCamera()}>📷 Open Camera</button>
+          {camError && <div style={C.errorBox}><Ico e="⚠" /> {camError}</div>}
+          <button style={C.openCameraBtn} onClick={() => startCamera()}><Ico e="📷" /> Open Camera</button>
         </div>
       )}
 
@@ -469,7 +470,7 @@ export function VerificationReview() {
   return (
     <div style={VR.wrap}>
       <div style={VR.tabs}>
-        {[{ key: "pending", label: "⏳ Pending", count: pending.length }, { key: "verified", label: "✅ Verified", count: verified.length }, { key: "rejected", label: "❌ Rejected", count: rejected.length }].map(t => (
+        {[{ key: "pending", label: "⏳ Pending", count: pending.length }, { key: "verified", label: "Verified", count: verified.length }, { key: "rejected", label: "Rejected", count: rejected.length }].map(t => (
           <button key={t.key} style={{ ...VR.tab, ...(activeTab === t.key ? VR.tabActive : {}) }} onClick={() => { setActiveTab(t.key); setSelected(null); }}>
             {t.label} <span style={VR.tabCount}>{t.count}</span>
           </button>
@@ -478,7 +479,7 @@ export function VerificationReview() {
 
       <div style={VR.layout} className="vr-layout">
         <div style={VR.list} className="vr-list">
-          {list.length === 0 && <div style={VR.empty}><p style={{ fontSize: "36px", margin: "0 0 8px" }}>{activeTab === "pending" ? "🎉" : "📋"}</p><p style={{ color: "#9ca3af" }}>No {activeTab} verifications.</p></div>}
+          {list.length === 0 && <div style={VR.empty}><p style={{ fontSize: "36px", margin: "0 0 8px" }}>{activeTab === "pending" ? <Ico e="🎉" /> : <Ico e="📋" />}</p><p style={{ color: "#9ca3af" }}>No {activeTab} verifications.</p></div>}
           {list.map(l => (
             <div key={l.id} style={{ ...VR.listItem, ...(selected?.id === l.id ? VR.listItemActive : {}) }} onClick={() => { setSelected(l); setNote(""); }}>
               <div style={VR.listAvatar}>{l.full_name?.charAt(0)?.toUpperCase() || "?"}</div>
@@ -497,7 +498,7 @@ export function VerificationReview() {
           <div style={VR.reviewPanel}>
             <div style={VR.reviewHeader}>
               <h3 style={VR.reviewName}>{selected.full_name}</h3>
-              <button style={VR.closeBtn} onClick={() => setSelected(null)}>✕</button>
+              <button style={VR.closeBtn} onClick={() => setSelected(null)}><Ico e="✕" /></button>
             </div>
             <div style={VR.infoGrid}>
               <InfoRow label="Phone"   value={selected.phone || "—"} />
@@ -505,16 +506,16 @@ export function VerificationReview() {
               <InfoRow label="Area"    value={selected.landlord_area || "—"} />
             </div>
             <div style={VR.docsSection}>
-              <h4 style={VR.docsTitle}>📋 Submitted Documents</h4>
+              <h4 style={VR.docsTitle}><Ico e="📋" /> Submitted Documents</h4>
               <div style={VR.docsGrid} className="admin-docs-grid">
-                <DocViewer title="🪪 National ID" url={selected.national_id_url} hint="Check: name, ID number, photo visible" />
-                <DocViewer title="📄 Proof of Residence" url={selected.proof_of_residence_url} hint="Check: name matches ID, address visible, recent date" />
+                <DocViewer title="National ID" url={selected.national_id_url} hint="Check: name, ID number, photo visible" />
+                <DocViewer title="Proof of Residence" url={selected.proof_of_residence_url} hint="Check: name matches ID, address visible, recent date" />
               </div>
               <div style={VR.matchCheck}>
-                <p style={VR.matchCheckTitle}>✅ What to verify:</p>
+                <p style={VR.matchCheckTitle}><Ico e="✅" /> What to verify:</p>
                 <div style={VR.checkList}>
                   {["Full name on National ID matches proof of residence", "ID photo matches landlord's profile name", "Address on proof of residence is in Zimbabwe", "Documents are clear and unaltered", "Proof of residence is recent (within 3 months)"].map((t, i) => (
-                    <div key={i} style={VR.checkRow}><span style={VR.checkBox}>☐</span><span style={{ fontSize: "13px", color: "#374151" }}>{t}</span></div>
+                    <div key={i} style={VR.checkRow}><span style={VR.checkBox}><Ico e="☐" /></span><span style={{ fontSize: "13px", color: "#374151" }}>{t}</span></div>
                   ))}
                 </div>
               </div>
@@ -526,17 +527,17 @@ export function VerificationReview() {
                   <textarea style={VR.noteArea} placeholder="e.g. Name on ID does not match proof of residence…" value={note} onChange={e => setNote(e.target.value)} />
                 </div>
                 <div style={VR.actionBtns}>
-                  <button style={{ ...VR.rejectBtn,  ...(loading ? { opacity: 0.6 } : {}) }} onClick={() => handleReject(selected.id)} disabled={loading}>❌ Reject</button>
-                  <button style={{ ...VR.approveBtn, ...(loading ? { opacity: 0.6 } : {}) }} onClick={() => handleVerify(selected.id)} disabled={loading}>✅ Verify Landlord</button>
+                  <button style={{ ...VR.rejectBtn,  ...(loading ? { opacity: 0.6 } : {}) }} onClick={() => handleReject(selected.id)} disabled={loading}><Ico e="❌" /> Reject</button>
+                  <button style={{ ...VR.approveBtn, ...(loading ? { opacity: 0.6 } : {}) }} onClick={() => handleVerify(selected.id)} disabled={loading}><Ico e="✅" /> Verify Landlord</button>
                 </div>
               </div>
             )}
-            {selected.verification_status === "verified"  && <div style={VR.alreadyVerified}>✅ This landlord is verified.</div>}
+            {selected.verification_status === "verified"  && <div style={VR.alreadyVerified}><Ico e="✅" /> This landlord is verified.</div>}
             {selected.verification_status === "rejected"  && <div style={VR.alreadyRejected}><p style={{ margin: "0 0 4px", fontWeight: 700 }}>Rejection reason:</p><p style={{ margin: 0 }}>{selected.verification_note}</p></div>}
           </div>
         ) : (
           <div style={VR.emptyPanel}>
-            <p style={{ fontSize: "40px", margin: "0 0 12px" }}>👈</p>
+            <p style={{ fontSize: "40px", margin: "0 0 12px" }}><Ico e="👈" /></p>
             <p style={{ fontWeight: 700, color: "#374151" }}>Select a landlord to review</p>
             <p style={{ fontSize: "13px", color: "#9ca3af" }}>Compare their National ID with their proof of residence</p>
           </div>
@@ -555,7 +556,7 @@ function DocViewer({ title, url, hint }) {
         <>
           <div style={VR.docImgWrap} onClick={() => setEnlarged(true)}>
             <img src={url} alt={title} style={VR.docImg} />
-            <div style={VR.docZoomHint}>🔍 Tap to enlarge</div>
+            <div style={VR.docZoomHint}><Ico e="🔍" /> Tap to enlarge</div>
           </div>
           <p style={VR.docHint}>{hint}</p>
           {enlarged && (
@@ -566,7 +567,7 @@ function DocViewer({ title, url, hint }) {
           )}
         </>
       ) : (
-        <div style={VR.docMissing}>⚠️ Not uploaded</div>
+        <div style={VR.docMissing}><Ico e="⚠" /> Not uploaded</div>
       )}
     </div>
   );

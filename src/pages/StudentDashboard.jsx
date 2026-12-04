@@ -3,6 +3,7 @@ import { supabase } from "../supabaseClient";
 import { useNavigate } from "react-router-dom";
 import { StatCard, EmptyState, sharedStyles as S, ResponsiveSidebar } from "../components/DashboardShared";
 import { ContactHelp } from "./LandlordDashboard";
+import Ico, { Stars } from "../components/Ico";
 
 const SLEEP_LABELS = {
   early_bird: "Early bird",
@@ -86,10 +87,10 @@ function StudentDashboard({ user: propUser }) {
         const updated = payload.new;
         setMyRequests(prev => prev.map(r => r.id === updated.id ? { ...r, ...updated } : r));
         if (updated.status === "approved" && updated.payment_status !== "paid") {
-          alert("🎉 Your booking request was approved! Please pay the deposit to confirm your room.");
+          alert("Your booking request was approved! Please pay the deposit to confirm your room.");
         }
         if (updated.payment_status === "paid") {
-          alert("✅ Payment confirmed! Your room is secured.");
+          alert("Payment confirmed! Your room is secured.");
         }
       })
       .subscribe();
@@ -239,7 +240,7 @@ function StudentDashboard({ user: propUser }) {
         return;
       }
 
-      // ✅ Use the passed-in rooms directly — no state timing issue
+      //  Use the passed-in rooms directly — no state timing issue
       const availableBookings = filteredBookings.filter(b => {
         if (!b.room_id) return true;
         const room = rooms.find(r => r.id === b.room_id);  // ← uses param, not state
@@ -410,7 +411,7 @@ function StudentDashboard({ user: propUser }) {
       {/* ── SIDEBAR ── */}
       <ResponsiveSidebar>
         <div style={S.sidebarLogo}>
-          <span style={S.logoIcon}>🏠</span>
+          <span style={S.logoIcon}><Ico e="🏠" /></span>
           <span style={S.logoText}>UniCrib</span>
         </div>
 
@@ -424,10 +425,10 @@ function StudentDashboard({ user: propUser }) {
 
         <nav style={S.navMenu}>
           {[
-            { key: "overview",       icon: "🏠", label: "Dashboard"          },
-            { key: "accommodations", icon: "🔍", label: "Find Accommodation"  },
-            { key: "roommates",      icon: "👥", label: "Roommates"          },
-            { key: "profile",        icon: "👤", label: "My Profile"         },
+            { key: "overview",       icon: <Ico e="🏠" />, label: "Dashboard"          },
+            { key: "accommodations", icon: <Ico e="🔍" />, label: "Find Accommodation"  },
+            { key: "roommates",      icon: <Ico e="👥" />, label: "Roommates"          },
+            { key: "profile",        icon: <Ico e="👤" />, label: "My Profile"         },
           ].map(({ key, icon, label }) => (
             <button key={key} style={activeTab === key ? S.navItemActive : S.navItem} onClick={() => setActiveTab(key)}>
               <span style={S.navIcon}>{icon}</span>{label}
@@ -438,13 +439,13 @@ function StudentDashboard({ user: propUser }) {
         <div style={S.quickStats}>
           <p style={S.quickStatsTitle}>QUICK STATS</p>
           <div style={S.quickStatRow}>
-            <span style={S.quickStatIcon}>📋</span>
+            <span style={S.quickStatIcon}><Ico e="📋" /></span>
             <span style={S.quickStatText}>{pendingCount} pending request{pendingCount !== 1 ? "s" : ""}</span>
           </div>
         </div>
 
         <button style={S.logoutBtn} onClick={async () => { await supabase.auth.signOut(); navigate("/login"); }}>
-          🚪 Logout
+          <Ico e="🚪" /> Logout
         </button>
       </ResponsiveSidebar>
 
@@ -455,8 +456,8 @@ function StudentDashboard({ user: propUser }) {
             <p style={S.greetingSub}>Here's what's happening with your accommodation</p>
           </div>
           <div style={S.headerActions}>
-            <button style={S.headerOutlineBtn} onClick={() => setActiveTab("profile")}>👤 Profile</button>
-            <button style={S.headerPrimaryBtn} onClick={() => setActiveTab("accommodations")}>🔍 Find Accommodation</button>
+            <button style={S.headerOutlineBtn} onClick={() => setActiveTab("profile")}><Ico e="👤" /> Profile</button>
+            <button style={S.headerPrimaryBtn} onClick={() => setActiveTab("accommodations")}><Ico e="🔍" /> Find Accommodation</button>
           </div>
         </div>
 
@@ -474,19 +475,19 @@ function StudentDashboard({ user: propUser }) {
           {activeTab === "overview" && (
             <>
               <div style={S.statsGrid}>
-                <StatCard icon="💰" label="Monthly Rent"      value={confirmedPaid ? `$${confirmedPaid.amount || "0.00"}` : "$0.00"} color="#fef3c7" />
-                <StatCard icon="👥" label="Roommate Matches"  value="0"                    color="#e6f4f1" />
-                <StatCard icon="📋" label="Pending Requests"  value={pendingCount}         color="#fee2e2" />
-                <StatCard icon="🏠" label="Available Listings" value={`${properties.length}+`} color="#dcfce7" />
+                <StatCard icon={<Ico e="💰" />} label="Monthly Rent"      value={confirmedPaid ? `$${confirmedPaid.amount || "0.00"}` : "$0.00"} color="#fef3c7" />
+                <StatCard icon={<Ico e="👥" />} label="Roommate Matches"  value="0"                    color="#e6f4f1" />
+                <StatCard icon={<Ico e="📋" />} label="Pending Requests"  value={pendingCount}         color="#fee2e2" />
+                <StatCard icon={<Ico e="🏠" />} label="Available Listings" value={`${properties.length}+`} color="#dcfce7" />
               </div>
 
               <div style={S.section}>
                 <div style={S.sectionHeader}>
-                  <h2 style={S.sectionTitle}>🏠 Featured Accommodations</h2>
+                  <h2 style={S.sectionTitle}><Ico e="🏠" /> Featured Accommodations</h2>
                   <button style={S.viewAllBtn} onClick={() => setActiveTab("accommodations")}>View All →</button>
                 </div>
                 {properties.length === 0 ? (
-                  <EmptyState icon="🏡" text="No accommodations available yet." />
+                  <EmptyState icon={<Ico e="🏡" />} text="No accommodations available yet." />
                 ) : (
                   <div style={S.propertyGrid}>
                     {properties.slice(0, 4).map(p => (
@@ -505,11 +506,11 @@ function StudentDashboard({ user: propUser }) {
           {activeTab === "accommodations" && (
             <>
               <div style={S.filterBar}>
-                <input style={S.filterInput} placeholder="🔍 Search by title…" value={searchText} onChange={e => setSearchText(e.target.value)} />
+                <input style={S.filterInput} placeholder="Search by title…" value={searchText} onChange={e => setSearchText(e.target.value)} />
                 <input style={S.filterInput} type="number" placeholder="Min $" value={minPrice} onChange={e => setMinPrice(e.target.value)} />
                 <input style={S.filterInput} type="number" placeholder="Max $" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} />
                 <select style={S.filterSelect} onChange={e => setSelectedInstitution(institutions.find(i => i.name === e.target.value) || null)}>
-                  <option value="">📍 All Institutions</option>
+                  <option value="">All Institutions</option>
                   {institutions.map(i => <option key={i.name}>{i.name}</option>)}
                 </select>
               </div>
@@ -535,7 +536,7 @@ function StudentDashboard({ user: propUser }) {
           {/* ── MY REQUESTS ── */}
           {activeTab === "requests" && (
             <div style={S.section}>
-              <h2 style={S.sectionTitle}>📋 My Booking Requests</h2>
+              <h2 style={S.sectionTitle}><Ico e="📋" /> My Booking Requests</h2>
               {myRequests.length === 0 ? (
                 <p style={{ color: "#9ca3af" }}>No booking requests yet. Browse accommodations to request a room.</p>
               ) : (
@@ -565,9 +566,9 @@ function StudentDashboard({ user: propUser }) {
                             )}
                           </p>
                           {isPending  && <span style={S.badgeYellow}>⏳ Awaiting landlord approval</span>}
-                          {isApproved && !isPaid && <span style={{ ...S.badgeYellow, background: "#e6f4f1", color: "#0f766e" }}>✅ Approved — deposit required</span>}
-                          {isRejected && <span style={S.badgeRed}>❌ Request declined</span>}
-                          {isPaid     && <span style={S.badgeGreen}>🏠 Booking confirmed & paid</span>}
+                          {isApproved && !isPaid && <span style={{ ...S.badgeYellow, background: "#e6f4f1", color: "#0f766e" }}><Ico e="✅" /> Approved — deposit required</span>}
+                          {isRejected && <span style={S.badgeRed}><Ico e="❌" /> Request declined</span>}
+                          {isPaid     && <span style={S.badgeGreen}><Ico e="🏠" /> Booking confirmed & paid</span>}
                         </div>
                       </div>
 
@@ -577,8 +578,8 @@ function StudentDashboard({ user: propUser }) {
                           color: new Date(req.payment_deadline) < new Date(Date.now() + 24*60*60*1000) ? "#dc2626" : "#d97706",
                         }}>
                           ⏰ Pay by {new Date(req.payment_deadline).toLocaleDateString("en-ZW", { weekday: "short", month: "short", day: "numeric" })}
-                          {req.warnings_sent >= 1 && " · ⚠️ Warning sent"}
-                          {req.warnings_sent >= 2 && " · 🚨 Final warning"}
+                          {req.warnings_sent >= 1 && "· Warning sent"}
+                          {req.warnings_sent >= 2 && "· Final warning"}
                         </p>
                       )}
 
@@ -588,7 +589,7 @@ function StudentDashboard({ user: propUser }) {
                             style={{ ...S.payBtn, flex: 1, padding: "10px", fontWeight: 800, fontSize: "14px" }}
                             onClick={() => navigate(`/payment/${req.id}`)}
                           >
-                            💳 Pay Deposit
+                            <Ico e="💳" /> Pay Deposit
                           </button>
                         )}
                         {(isPending || isApproved) && !isPaid && (
@@ -610,9 +611,9 @@ function StudentDashboard({ user: propUser }) {
           {/* ── RENT ── */}
           {activeTab === "rent" && (
             <div style={S.section}>
-              <h2 style={S.sectionTitle}>💰 Rent & Payments</h2>
+              <h2 style={S.sectionTitle}><Ico e="💰" /> Rent & Payments</h2>
               {myRequests.filter(r => r.status === "confirmed").length === 0
-                ? <EmptyState icon="💳" text="No active tenancies yet." />
+                ? <EmptyState icon={<Ico e="💳" />} text="No active tenancies yet." />
                 : myRequests.filter(r => r.status === "confirmed").map(req => (
                     <div key={req.id} style={S.requestCard}>
                       <div>
@@ -623,7 +624,7 @@ function StudentDashboard({ user: propUser }) {
                           )}
                         </p>
                         <span style={req.payment_status === "paid" ? S.badgeGreen : S.badgeYellow}>
-                          {req.payment_status === "paid" ? "PAID ✓" : "UNPAID"}
+                          {req.payment_status === "paid" ? "PAID " : "UNPAID"}
                         </span>
                       </div>
                       {req.payment_status === "unpaid" && (
@@ -645,7 +646,7 @@ function StudentDashboard({ user: propUser }) {
       {selectedProperty && (
         <div style={S.overlay} onClick={() => setSelectedProperty(null)}>
           <div style={S.modal} onClick={e => e.stopPropagation()}>
-            <button style={S.closeBtn} onClick={() => setSelectedProperty(null)}>✕</button>
+            <button style={S.closeBtn} onClick={() => setSelectedProperty(null)}><Ico e="✕" /></button>
 
             {selectedProperty.image_urls?.length > 0 && (
               <div style={S.modalImgWrap}>
@@ -665,9 +666,9 @@ function StudentDashboard({ user: propUser }) {
             )}
 
             <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${selectedProperty.latitude},${selectedProperty.longitude}`} target="_blank" rel="noopener noreferrer" style={S.mapBtn}>📍 View Location</a>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${selectedProperty.latitude},${selectedProperty.longitude}`} target="_blank" rel="noopener noreferrer" style={S.mapBtn}><Ico e="📍" /> View Location</a>
               {selectedInstitution && (
-                <a href={`https://www.google.com/maps/dir/?api=1&origin=${selectedInstitution.lat},${selectedInstitution.lng}&destination=${selectedProperty.latitude},${selectedProperty.longitude}`} target="_blank" rel="noopener noreferrer" style={S.dirBtn}>🧭 Directions</a>
+                <a href={`https://www.google.com/maps/dir/?api=1&origin=${selectedInstitution.lat},${selectedInstitution.lng}&destination=${selectedProperty.latitude},${selectedProperty.longitude}`} target="_blank" rel="noopener noreferrer" style={S.dirBtn}><Ico e="🧭" /> Directions</a>
               )}
             </div>
 
@@ -689,8 +690,8 @@ function StudentDashboard({ user: propUser }) {
                   color:      selectedProperty.gender_policy === "girls_only" ? "#9d174d"
                             : selectedProperty.gender_policy === "boys_only"  ? "#1e40af" : "#166534",
                 }}>
-                  {selectedProperty.gender_policy === "girls_only" ? "👧 Girls Only"
-                : selectedProperty.gender_policy === "boys_only"  ? "👦 Boys Only" : "🤝 Mixed"}
+                  {selectedProperty.gender_policy === "girls_only" ? "Girls Only"
+                : selectedProperty.gender_policy === "boys_only"  ? "Boys Only" : "Mixed"}
                 </span>
               )}
             </div>
@@ -700,7 +701,7 @@ function StudentDashboard({ user: propUser }) {
               <>
                 <hr style={{ margin: "20px 0", border: "none", borderTop: "1px solid #e5e7eb" }} />
                 <h3 style={{ margin: "0 0 4px", fontSize: "16px", fontWeight: 800, color: "#111827" }}>
-                  🤝 Find a Roommate Here
+                  <Ico e="🤝" /> Find a Roommate Here
                 </h3>
                 <p style={{ margin: "0 0 14px", fontSize: "13px", color: "#9ca3af" }}>
                   Students already requesting or confirmed at {selectedProperty.title} — matched by lifestyle compatibility
@@ -708,7 +709,7 @@ function StudentDashboard({ user: propUser }) {
 
                 {profileIncomplete ? (
                   <div style={S.reviewLocked}>
-                    <span style={{ fontSize: "28px" }}>📝</span>
+                    <span style={{ fontSize: "28px" }}><Ico e="📝" /></span>
                     <p style={{ margin: "8px 0 0", fontWeight: 700, color: "#374151" }}>
                       Complete your lifestyle profile to unlock roommate matching
                     </p>
@@ -751,25 +752,25 @@ function StudentDashboard({ user: propUser }) {
                           <h4 style={S.matchSuggestionName}>{match.full_name || "Anonymous"}</h4>
 
                           {match.institution && (
-                            <p style={S.matchSuggestionSub}>🎓 {match.institution}</p>
+                            <p style={S.matchSuggestionSub}><Ico e="🎓" /> {match.institution}</p>
                           )}
                           {match.course && (
                             <p style={{ ...S.matchSuggestionSub, color: "#9ca3af", fontSize: "12px" }}>
-                              📚 {match.course}{match.study_year ? ` · Year ${match.study_year}` : ""}
+                              <Ico e="📚" /> {match.course}{match.study_year ? ` · Year ${match.study_year}` : ""}
                             </p>
                           )}
 
                           {match.alreadyLivingHere && match.room_number && (
-                            <p style={S.matchSuggestionRoom}>🏠 Already in {match.room_number}</p>
+                            <p style={S.matchSuggestionRoom}><Ico e="🏠" /> Already in {match.room_number}</p>
                           )}
                           {match.alreadyLivingHere && !match.room_number && (
-                            <p style={S.matchSuggestionRoom}>🏠 Confirmed tenant</p>
+                            <p style={S.matchSuggestionRoom}><Ico e="🏠" /> Confirmed tenant</p>
                           )}
                           {!match.alreadyLivingHere && (
                             <p style={{ ...S.matchSuggestionRoom, color: "#d97706" }}>
                               {match.bookingStatus === "pending"  ? "⏳ Also requesting this property"
-                             : match.bookingStatus === "approved" ? "✅ Approved — awaiting payment"
-                             : "📋 Interested in this property"}
+                             : match.bookingStatus === "approved" ? "Approved — awaiting payment"
+                             : "Interested in this property"}
                             </p>
                           )}
 
@@ -801,7 +802,7 @@ function StudentDashboard({ user: propUser }) {
               <>
                 <hr style={{ margin: "20px 0", border: "none", borderTop: "1px solid #e5e7eb" }} />
                 <h3 style={{ margin: "0 0 12px", fontSize: "16px", fontWeight: 800, color: "#111827" }}>
-                  🛏 Choose a Room
+                  <Ico e="🛏" /> Choose a Room
                 </h3>
 
                 {loadingRooms ? (
@@ -833,7 +834,7 @@ function StudentDashboard({ user: propUser }) {
                               ...(selectedRoom === room.id ? S.roomBtnSelected : {}),
                             }}
                           >
-                            <span style={{ fontSize: "18px" }}>{roomFull ? "🔴" : "🟢"}</span>
+                            <span style={{ fontSize: "18px" }}>{roomFull ? <Ico e="🔴" /> : <Ico e="🟢" />}</span>
                             <span style={{ fontWeight: 700, fontSize: "14px" }}>{room.room_number}</span>
                             <span style={{ fontSize: "12px", color: roomFull ? "#dc2626" : "#16a34a", fontWeight: 600 }}>
                               {roomFull
@@ -887,7 +888,7 @@ function StudentDashboard({ user: propUser }) {
                   <select style={S.filterSelect} value={rating} onChange={e => setRating(e.target.value)}>
                     <option value="">Rate this property…</option>
                     {["5","4","3","2","1"].map(n => (
-                      <option key={n} value={n}>{"⭐".repeat(Number(n))}</option>
+                      <option key={n} value={n}>{n} star{Number(n) > 1 ? "s" : ""}</option>
                     ))}
                   </select>
                   <textarea placeholder="Write your review…" value={comment} onChange={e => setComment(e.target.value)} style={S.textarea} />
@@ -895,7 +896,7 @@ function StudentDashboard({ user: propUser }) {
                 </>
               ) : (
                 <div style={S.reviewLocked}>
-                  <span style={{ fontSize: "28px" }}>🔒</span>
+                  <span style={{ fontSize: "28px" }}><Ico e="🔒" /></span>
                   <p style={{ margin: "8px 0 0", fontWeight: 700, color: "#374151" }}>Reviews are for verified tenants only</p>
                   <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#9ca3af" }}>
                     You can review this property once your booking is approved and deposit is paid.
@@ -909,7 +910,7 @@ function StudentDashboard({ user: propUser }) {
                 <h3 style={{ marginTop: "20px" }}>Reviews</h3>
                 {selectedProperty.reviews.map(r => (
                   <div key={r.id} style={S.reviewCard}>
-                    <p style={{ margin: "0 0 4px" }}>{"⭐".repeat(r.rating)}</p>
+                    <p style={{ margin: "0 0 4px" }}><Stars n={r.rating} /></p>
                     <p style={{ color: "#4b5563", margin: 0 }}>{r.comment}</p>
                   </div>
                 ))}
@@ -949,22 +950,22 @@ function computeRoommateScore(a, b) {
 function getSharedTags(a, b) {
   const tags = [];
   if (a?.institution && b?.institution && a.institution === b.institution) {
-    tags.push({ icon: "🎓", label: "Same institution" });
+    tags.push({ icon: <Ico e="🎓" />, label: "Same institution" });
   }
   if (a?.sleep_schedule && b?.sleep_schedule && a.sleep_schedule === b.sleep_schedule) {
-    tags.push({ icon: "😴", label: SLEEP_LABELS[a.sleep_schedule] });
+    tags.push({ icon: <Ico e="😴" />, label: SLEEP_LABELS[a.sleep_schedule] });
   }
   if (a?.cleanliness && b?.cleanliness && a.cleanliness === b.cleanliness) {
-    tags.push({ icon: "✨", label: CLEAN_LABELS[a.cleanliness] });
+    tags.push({ icon: <Ico e="✨" />, label: CLEAN_LABELS[a.cleanliness] });
   }
   if (a?.social_style && b?.social_style && a.social_style === b.social_style) {
-    tags.push({ icon: "👥", label: SOCIAL_LABELS[a.social_style] });
+    tags.push({ icon: <Ico e="👥" />, label: SOCIAL_LABELS[a.social_style] });
   }
   if (a?.smoking === b?.smoking) {
-    tags.push({ icon: "🚬", label: a.smoking ? "Both smoke" : "Non-smoker" });
+    tags.push({ icon: <Ico e="🚬" />, label: a.smoking ? "Both smoke" : "Non-smoker" });
   }
   if (a?.pets === b?.pets) {
-    tags.push({ icon: "🐾", label: a.pets ? "Both have pets" : "No pets" });
+    tags.push({ icon: <Ico e="🐾" />, label: a.pets ? "Both have pets" : "No pets" });
   }
   return tags;
 }
@@ -1081,7 +1082,7 @@ function MyRoommates() {
 
   if (incomplete) return (
     <div style={RM.centered}>
-      <div style={RM.emptyIllustration}>🛋️</div>
+      <div style={RM.emptyIllustration}><Ico e="🛋" /></div>
       <h3 style={RM.emptyTitle}>Complete your profile first</h3>
       <p style={RM.emptySub}>Fill in your sleep schedule, cleanliness and social style to unlock compatibility scores.</p>
     </div>
@@ -1095,7 +1096,7 @@ function MyRoommates() {
       {/* Header */}
       <div style={RM.header}>
         <div>
-          <h2 style={RM.headerTitle}>👥 My Roommates</h2>
+          <h2 style={RM.headerTitle}><Ico e="👥" /> My Roommates</h2>
           <p style={RM.headerSub}>
             {noBooking
               ? "You don't have an active tenancy yet"
@@ -1105,7 +1106,7 @@ function MyRoommates() {
           </p>
         </div>
         {myBooking && (
-          <div style={RM.propertyChip}>🏠 {propTitle} · {roomLabel}</div>
+          <div style={RM.propertyChip}><Ico e="🏠" /> {propTitle} · {roomLabel}</div>
         )}
       </div>
 
@@ -1114,11 +1115,11 @@ function MyRoommates() {
         <div style={RM.myPrefsCard}>
           <p style={RM.myPrefsTitle}>YOUR LIFESTYLE PROFILE</p>
           <div style={RM.myPrefsTags}>
-            {currentProfile.sleep_schedule && <span style={RM.prefTag}>😴 {SLEEP_LABELS[currentProfile.sleep_schedule]}</span>}
-            {currentProfile.cleanliness    && <span style={RM.prefTag}>✨ {CLEAN_LABELS[currentProfile.cleanliness]}</span>}
-            {currentProfile.social_style   && <span style={RM.prefTag}>👥 {SOCIAL_LABELS[currentProfile.social_style]}</span>}
-            <span style={RM.prefTag}>{currentProfile.smoking ? "🚬 Smoker" : "🚭 Non-smoker"}</span>
-            <span style={RM.prefTag}>{currentProfile.pets    ? "🐾 Has pets" : "🐾 No pets"}</span>
+            {currentProfile.sleep_schedule && <span style={RM.prefTag}><Ico e="😴" /> {SLEEP_LABELS[currentProfile.sleep_schedule]}</span>}
+            {currentProfile.cleanliness    && <span style={RM.prefTag}><Ico e="✨" /> {CLEAN_LABELS[currentProfile.cleanliness]}</span>}
+            {currentProfile.social_style   && <span style={RM.prefTag}><Ico e="👥" /> {SOCIAL_LABELS[currentProfile.social_style]}</span>}
+            <span style={RM.prefTag}>{currentProfile.smoking ? "Smoker" : "Non-smoker"}</span>
+            <span style={RM.prefTag}>{currentProfile.pets    ? "Has pets" : "No pets"}</span>
           </div>
         </div>
       )}
@@ -1126,7 +1127,7 @@ function MyRoommates() {
       {/* No active booking */}
       {noBooking && (
         <div style={RM.emptyCard}>
-          <div style={RM.emptyIllustration}>🏠</div>
+          <div style={RM.emptyIllustration}><Ico e="🏠" /></div>
           <h3 style={RM.emptyTitle}>No active booking yet</h3>
           <p style={RM.emptySub}>
             Once you have a confirmed and paid booking, your roommates will appear here with contact details and a compatibility score.
@@ -1137,7 +1138,7 @@ function MyRoommates() {
       {/* Has booking but no roommates yet */}
       {!noBooking && roommates.length === 0 && (
         <div style={RM.emptyCard}>
-          <div style={RM.emptyIllustration}>🏠</div>
+          <div style={RM.emptyIllustration}><Ico e="🏠" /></div>
           <h3 style={RM.emptyTitle}>No roommate yet</h3>
           <p style={RM.emptySub}>
             You're currently the only confirmed tenant in <strong>{roomLabel}</strong> at <strong>{propTitle}</strong>.
@@ -1166,7 +1167,7 @@ function MyRoommates() {
 
                   {/* Name + academic info */}
                   <h4 style={RM.matchName}>{m.full_name || "Anonymous"}</h4>
-                  {m.institution && <p style={RM.matchInstitution}>🎓 {m.institution}</p>}
+                  {m.institution && <p style={RM.matchInstitution}><Ico e="🎓" /> {m.institution}</p>}
                   {m.course      && (
                     <p style={RM.matchCourse}>
                       {m.course}{m.study_year ? ` · Year ${m.study_year}` : ""}
@@ -1175,16 +1176,16 @@ function MyRoommates() {
 
                   {/* ── CONTACT DETAILS ── */}
                   <div style={RM.contactBox}>
-                    <p style={RM.contactTitle}>📬 CONTACT YOUR ROOMMATE</p>
+                    <p style={RM.contactTitle}><Ico e="📬" /> CONTACT YOUR ROOMMATE</p>
                     {m.phone ? (
                       <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                         
-                          <p>📞 {m.phone}</p>
+                          <p><Ico e="📞" /> {m.phone}</p>
                         
                       </div>
                     ) : (
                       <div style={RM.contactNoneWrap}>
-                        <span style={{ fontSize: "22px" }}>📵</span>
+                        <span style={{ fontSize: "22px" }}><Ico e="📵" /></span>
                         <p style={RM.contactNone}>
                           {m.full_name?.split(" ")[0] || "Your roommate"} hasn't added a phone number yet.
                           Ask them to update their profile so you can connect!
@@ -1313,9 +1314,9 @@ function StudentProfile({ onDeleted }) {
   };
 
   const sections = [
-    { key: "personal",  icon: "👤", label: "Personal"  },
-    { key: "academic",  icon: "🎓", label: "Academic"  },
-    { key: "lifestyle", icon: "🛋️",  label: "Lifestyle" },
+    { key: "personal",  icon: <Ico e="👤" />, label: "Personal"  },
+    { key: "academic",  icon: <Ico e="🎓" />, label: "Academic"  },
+    { key: "lifestyle", icon: <Ico e="🛋" />,  label: "Lifestyle" },
   ];
 
   const completionFields = [fullName, phone, gender, dob, institution, course, studyYear, sleepSchedule, cleanliness, socialStyle];
@@ -1361,7 +1362,7 @@ function StudentProfile({ onDeleted }) {
       <div style={PS.body}>
         {section === "personal" && (
           <div style={PS.card}>
-            <h3 style={PS.cardTitle}>👤 Personal Details</h3>
+            <h3 style={PS.cardTitle}><Ico e="👤" /> Personal Details</h3>
             <p style={PS.cardSub}>This information is private and only visible to you and admins.</p>
             <div style={PS.fields}>
               <PField label="Full Name *"><input style={PS.input} value={fullName} onChange={e => setFullName(e.target.value)} placeholder="e.g. Tatenda Moyo" /></PField>
@@ -1377,15 +1378,15 @@ function StudentProfile({ onDeleted }) {
                 <PField label="Date of Birth"><input style={PS.input} type="date" value={dob} onChange={e => setDob(e.target.value)} /></PField>
               </div>
             </div>
-            {error   && <div style={PS.errorBox}>⚠ {error}</div>}
-            {saveMsg && <div style={PS.successBox}>✅ {saveMsg}</div>}
-            <button style={{ ...PS.saveBtn, ...(saving ? PS.saveBtnLoading : {}) }} onClick={handleSave} disabled={saving}>{saving ? "Saving…" : "💾 Save Changes"}</button>
+            {error   && <div style={PS.errorBox}><Ico e="⚠" /> {error}</div>}
+            {saveMsg && <div style={PS.successBox}><Ico e="✅" /> {saveMsg}</div>}
+            <button style={{ ...PS.saveBtn, ...(saving ? PS.saveBtnLoading : {}) }} onClick={handleSave} disabled={saving}>{saving ? "Saving…" : "Save Changes"}</button>
           </div>
         )}
 
         {section === "academic" && (
           <div style={PS.card}>
-            <h3 style={PS.cardTitle}>🎓 Academic Details</h3>
+            <h3 style={PS.cardTitle}><Ico e="🎓" /> Academic Details</h3>
             <p style={PS.cardSub}>Used to match nearby accommodation and for your profile.</p>
             <div style={PS.fields}>
               <PField label="Institution">
@@ -1408,59 +1409,59 @@ function StudentProfile({ onDeleted }) {
                 <textarea style={{ ...PS.input, minHeight: "100px", resize: "vertical" }} value={bio} onChange={e => setBio(e.target.value)} placeholder="Tell potential roommates about yourself…" />
               </PField>
             </div>
-            {error   && <div style={PS.errorBox}>⚠ {error}</div>}
-            {saveMsg && <div style={PS.successBox}>✅ {saveMsg}</div>}
-            <button style={{ ...PS.saveBtn, ...(saving ? PS.saveBtnLoading : {}) }} onClick={handleSave} disabled={saving}>{saving ? "Saving…" : "💾 Save Changes"}</button>
+            {error   && <div style={PS.errorBox}><Ico e="⚠" /> {error}</div>}
+            {saveMsg && <div style={PS.successBox}><Ico e="✅" /> {saveMsg}</div>}
+            <button style={{ ...PS.saveBtn, ...(saving ? PS.saveBtnLoading : {}) }} onClick={handleSave} disabled={saving}>{saving ? "Saving…" : "Save Changes"}</button>
           </div>
         )}
 
         {section === "lifestyle" && (
           <div style={PS.card}>
-            <h3 style={PS.cardTitle}>🛋️ Lifestyle Preferences</h3>
+            <h3 style={PS.cardTitle}><Ico e="🛋" /> Lifestyle Preferences</h3>
             <p style={PS.cardSub}>Used exclusively for roommate matching.</p>
             <div style={PS.fields}>
               <PField label="Sleep Schedule">
                 <div style={PS.optionRow}>
-                  {[{v:"early_bird",label:"🌅 Early Bird"},{v:"night_owl",label:"🦉 Night Owl"},{v:"flexible",label:"🔄 Flexible"}].map(o => (
+                  {[{v:"early_bird",label:"Early Bird"},{v:"night_owl",label:"Night Owl"},{v:"flexible",label:"Flexible"}].map(o => (
                     <button key={o.v} type="button" style={{ ...PS.optionBtn, ...(sleepSchedule === o.v ? PS.optionBtnActive : {}) }} onClick={() => setSleepSchedule(o.v)}>{o.label}</button>
                   ))}
                 </div>
               </PField>
               <PField label="Cleanliness Level">
                 <div style={PS.optionRow}>
-                  {[{v:"very_tidy",label:"✨ Very Tidy"},{v:"moderate",label:"👌 Moderate"},{v:"relaxed",label:"😌 Relaxed"}].map(o => (
+                  {[{v:"very_tidy",label:"Very Tidy"},{v:"moderate",label:"Moderate"},{v:"relaxed",label:"Relaxed"}].map(o => (
                     <button key={o.v} type="button" style={{ ...PS.optionBtn, ...(cleanliness === o.v ? PS.optionBtnActive : {}) }} onClick={() => setCleanliness(o.v)}>{o.label}</button>
                   ))}
                 </div>
               </PField>
               <PField label="Social Style">
                 <div style={PS.optionRow}>
-                  {[{v:"quiet",label:"📚 Quiet / Studious"},{v:"sociable",label:"🎉 Sociable"},{v:"mixed",label:"⚖️ Mixed"}].map(o => (
+                  {[{v:"quiet",label:"Quiet / Studious"},{v:"sociable",label:"Sociable"},{v:"mixed",label:"Mixed"}].map(o => (
                     <button key={o.v} type="button" style={{ ...PS.optionBtn, ...(socialStyle === o.v ? PS.optionBtnActive : {}) }} onClick={() => setSocialStyle(o.v)}>{o.label}</button>
                   ))}
                 </div>
               </PField>
               <div style={PS.toggleRow}>
-                <PToggle label="I smoke"     emoji="🚬" value={smoking} onChange={setSmoking} />
-                <PToggle label="I have pets" emoji="🐾" value={pets}    onChange={setPets}    />
+                <PToggle label="I smoke"     emoji={<Ico e="🚬" />} value={smoking} onChange={setSmoking} />
+                <PToggle label="I have pets" emoji={<Ico e="🐾" />} value={pets}    onChange={setPets}    />
               </div>
             </div>
-            {error   && <div style={PS.errorBox}>⚠ {error}</div>}
-            {saveMsg && <div style={PS.successBox}>✅ {saveMsg}</div>}
-            <button style={{ ...PS.saveBtn, ...(saving ? PS.saveBtnLoading : {}) }} onClick={handleSave} disabled={saving}>{saving ? "Saving…" : "💾 Save Changes"}</button>
+            {error   && <div style={PS.errorBox}><Ico e="⚠" /> {error}</div>}
+            {saveMsg && <div style={PS.successBox}><Ico e="✅" /> {saveMsg}</div>}
+            <button style={{ ...PS.saveBtn, ...(saving ? PS.saveBtnLoading : {}) }} onClick={handleSave} disabled={saving}>{saving ? "Saving…" : "Save Changes"}</button>
           </div>
         )}
 
         <div style={PS.dangerCard}>
-          <h3 style={PS.dangerTitle}>⚠️ Danger Zone</h3>
+          <h3 style={PS.dangerTitle}><Ico e="⚠" /> Danger Zone</h3>
           <p style={PS.dangerSub}>Deleting your account is permanent and cannot be undone. All your booking requests, reviews, and profile data will be removed immediately.</p>
           {!showDeleteConfirm ? (
-            <button style={PS.deleteBtn} onClick={() => setShowDeleteConfirm(true)}>🗑 Delete My Account</button>
+            <button style={PS.deleteBtn} onClick={() => setShowDeleteConfirm(true)}><Ico e="🗑" /> Delete My Account</button>
           ) : (
             <div style={PS.deleteConfirmBox}>
               <p style={PS.deleteConfirmTitle}>Are you absolutely sure? Type <strong>DELETE</strong> to confirm.</p>
               <input style={{ ...PS.input, border: "1.5px solid #fecaca", marginBottom: "12px" }} placeholder="Type DELETE here" value={deleteInput} onChange={e => setDeleteInput(e.target.value)} />
-              {error && <div style={{ ...PS.errorBox, marginBottom: "12px" }}>⚠ {error}</div>}
+              {error && <div style={{ ...PS.errorBox, marginBottom: "12px" }}><Ico e="⚠" /> {error}</div>}
               <div style={{ display: "flex", gap: "10px" }}>
                 <button style={PS.cancelDeleteBtn} onClick={() => { setShowDeleteConfirm(false); setDeleteInput(""); setError(""); }}>Cancel</button>
                 <button style={{ ...PS.confirmDeleteBtn, ...(deleting ? { opacity: 0.6 } : {}) }} onClick={handleDelete} disabled={deleting}>{deleting ? "Deleting…" : "Yes, Delete My Account"}</button>
@@ -1508,7 +1509,7 @@ function PropertyCard({ property, selectedInstitution, calculateDistance, onClic
             background: property.gender_policy === "girls_only" ? "#fce7f3" : property.gender_policy === "boys_only" ? "#eff6ff" : "#f0fdf4",
             color:      property.gender_policy === "girls_only" ? "#9d174d" : property.gender_policy === "boys_only" ? "#1e40af" : "#166534",
           }}>
-            {property.gender_policy === "girls_only" ? "👧 Girls Only" : property.gender_policy === "boys_only" ? "👦 Boys Only" : "🤝 Mixed"}
+            {property.gender_policy === "girls_only" ? "Girls Only" : property.gender_policy === "boys_only" ? "Boys Only" : "Mixed"}
           </span>
         )}
         <p style={{ color: "#0f766e", fontWeight: 700, margin: "0 0 6px" }}>
@@ -1516,10 +1517,10 @@ function PropertyCard({ property, selectedInstitution, calculateDistance, onClic
         </p>
         {selectedInstitution && (
           <p style={{ fontSize: "12px", color: "#2563eb", margin: "0 0 4px" }}>
-            📍 {calculateDistance(selectedInstitution.lat, selectedInstitution.lng, property.latitude, property.longitude).toFixed(2)} km from {selectedInstitution.name}
+            <Ico e="📍" /> {calculateDistance(selectedInstitution.lat, selectedInstitution.lng, property.latitude, property.longitude).toFixed(2)} km from {selectedInstitution.name}
           </p>
         )}
-        {avgRating > 0 && <p style={{ fontSize: "12px", color: "#f59e0b", margin: 0 }}>{"⭐".repeat(avgRating)} ({property.reviews.length})</p>}
+        {avgRating > 0 && <p style={{ fontSize: "12px", color: "#f59e0b", margin: 0 }}><Stars n={avgRating} /> ({property.reviews.length})</p>}
       </div>
     </div>
   );

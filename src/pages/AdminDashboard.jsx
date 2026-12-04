@@ -3,6 +3,7 @@ import { supabase } from "../supabaseClient";
 import { useNavigate } from "react-router-dom";
 import { StatCard, sharedStyles as S, ResponsiveSidebar } from "../components/DashboardShared";
 import { VerificationReview } from "../pages/LandlordVerification";
+import Ico from "../components/Ico";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -131,9 +132,9 @@ function AdminDashboard() {
   };
 
   const AMENITY_LABELS = {
-    wifi: "📶 WiFi", water: "💧 Water", electric: "⚡ Electricity", kitchen: "🍳 Kitchen",
-    laundry: "🧺 Laundry", parking: "🚗 Parking", security: "🔒 Security", furnished: "🛋️ Furnished",
-    garden: "🌿 Garden", ac: "❄️ Air Con", pool: "🏊 Swimming Pool",
+    wifi: "WiFi", water: "Water", electric: "Electricity", kitchen: "Kitchen",
+    laundry: "Laundry", parking: "Parking", security: "Security", furnished: "Furnished",
+    garden: "Garden", ac: "Air Con", pool: "Swimming Pool",
   };
 
   const tabs = [
@@ -146,47 +147,47 @@ function AdminDashboard() {
   return (
     <div style={S.pageWrap}>
       <ResponsiveSidebar>
-        <div style={S.sidebarLogo}><span style={S.logoIcon}>🏠</span><span style={S.logoText}>UniCrib</span></div>
-        <div style={S.adminBadge}>🛡 Admin Panel</div>
+        <div style={S.sidebarLogo}><span style={S.logoIcon}><Ico e="🏠" /></span><span style={S.logoText}>UniCrib</span></div>
+        <div style={S.adminBadge}><Ico e="🛡" /> Admin Panel</div>
         <nav style={S.navMenu}>
           {tabs.map(t => (
             <button key={t.key} style={activeTab === t.key ? S.navItemActive : S.navItem} onClick={() => { setActiveTab(t.key); setSelected(null); }}>
               <span style={S.navIcon}>
-                {t.key === "pending" ? "⏳" : t.key === "approved" ? "✅" : t.key === "verifications" ? "🛡" : t.key === "profiles" ? "👥" : "👑"},
+                {t.key === "pending" ? <Ico e="⏳" /> : t.key === "approved" ? <Ico e="✅" /> : t.key === "verifications" ? <Ico e="🛡" /> : t.key === "profiles" ? <Ico e="👥" /> : <Ico e="👑" />},
               </span>
               {t.label}
               {t.count > 0 && <span style={t.key === "pending" ? S.countBadgeOrange : S.countBadgeGreen}>{t.count}</span>}
             </button>
           ))}
         </nav>
-        <button style={S.logoutBtn} onClick={async () => { await supabase.auth.signOut(); navigate("/login"); }}>🚪 Logout</button>
+        <button style={S.logoutBtn} onClick={async () => { await supabase.auth.signOut(); navigate("/login"); }}><Ico e="🚪" /> Logout</button>
       </ResponsiveSidebar>
 
       <main style={S.main}>
         <div style={S.headerBanner}>
-          <div><h1 style={S.greetingTitle}>🛡 Admin Dashboard</h1><p style={S.greetingSub}>Review and verify property listings before they go live</p></div>
+          <div><h1 style={S.greetingTitle}><Ico e="🛡" /> Admin Dashboard</h1><p style={S.greetingSub}>Review and verify property listings before they go live</p></div>
         </div>
 
         <div style={S.statsGrid}>
           <StatCard icon="⏳" label="Pending Review" value={pending.length}                   color="#fef3c7" />
-          <StatCard icon="✅" label="Approved"        value={approved.length}                  color="#dcfce7" />
-          <StatCard icon="🏠" label="Total Listings"  value={pending.length + approved.length} color="#e6f4f1" />
-          {isSuperAdmin && <StatCard icon="👑" label="Total Admins" value={admins.length} color="#fce7f3" />}
+          <StatCard icon={<Ico e="✅" />} label="Approved"        value={approved.length}                  color="#dcfce7" />
+          <StatCard icon={<Ico e="🏠" />} label="Total Listings"  value={pending.length + approved.length} color="#e6f4f1" />
+          {isSuperAdmin && <StatCard icon={<Ico e="👑" />} label="Total Admins" value={admins.length} color="#fce7f3" />}
         </div>
 
         {(activeTab === "pending" || activeTab === "approved") && (
           <div style={S.contentArea}>
             <div style={S.listPanel}>
-              <h2 style={S.panelTitle}>{activeTab === "pending" ? "⏳ Awaiting Review" : "✅ Approved Properties"}</h2>
+              <h2 style={S.panelTitle}>{activeTab === "pending" ? "⏳ Awaiting Review" : "Approved Properties"}</h2>
               {(activeTab === "pending" ? pending : approved).length === 0 && (
                 <div style={S.emptyState}>
-                  <p style={{ fontSize: "40px", margin: "0 0 12px" }}>{activeTab === "pending" ? "🎉" : "🏠"}</p>
+                  <p style={{ fontSize: "40px", margin: "0 0 12px" }}>{activeTab === "pending" ? <Ico e="🎉" /> : <Ico e="🏠" />}</p>
                   <p style={{ color: "#9ca3af" }}>{activeTab === "pending" ? "All caught up! No pending listings." : "No approved listings yet."}</p>
                 </div>
               )}
               {(activeTab === "pending" ? pending : approved).map(p => (
                 <div key={p.id} style={{ ...S.listItem, ...(selected?.id === p.id ? S.listItemActive : {}) }} onClick={() => openReview(p)}>
-                  <div style={S.listItemImg}>{p.image_urls?.length > 0 ? <img src={p.image_urls[0]} alt="" style={S.listThumb} /> : <span style={{ fontSize: "28px" }}>🏠</span>}</div>
+                  <div style={S.listItemImg}>{p.image_urls?.length > 0 ? <img src={p.image_urls[0]} alt="" style={S.listThumb} /> : <span style={{ fontSize: "28px" }}><Ico e="🏠" /></span>}</div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <p style={S.listItemTitle}>{p.title}</p>
                     <p style={S.listItemSub}>${p.price}/mo · {p.property_type || "Property"}</p>
@@ -201,7 +202,7 @@ function AdminDashboard() {
               <div style={S.reviewPanel}>
                 <div style={S.reviewHeader}>
                   <h2 style={S.reviewTitle}>{selected.title}</h2>
-                  <button style={S.closeReviewBtn} onClick={() => setSelected(null)}>✕</button>
+                  <button style={S.closeReviewBtn} onClick={() => setSelected(null)}><Ico e="✕" /></button>
                 </div>
 
                 {selected.image_urls?.length > 0 ? (
@@ -223,36 +224,36 @@ function AdminDashboard() {
                         ))}
                       </div>
                     )}
-                    <p style={S.photoNote}>{selected.image_urls.length < 2 ? "⚠️ Only 1 photo uploaded." : `✅ ${selected.image_urls.length} photos uploaded.`}</p>
+                    <p style={S.photoNote}>{selected.image_urls.length < 2 ? "Only 1 photo uploaded." : `${selected.image_urls.length} photos uploaded.`}</p>
                   </div>
                 ) : (
                   <div style={S.noPhotos}>
-                    <p style={{ fontSize: "32px", margin: "0 0 8px" }}>📷</p>
+                    <p style={{ fontSize: "32px", margin: "0 0 8px" }}><Ico e="📷" /></p>
                     <p style={{ color: "#dc2626", fontWeight: 700 }}>No photos uploaded</p>
                     <p style={{ color: "#9ca3af", fontSize: "13px" }}>Be cautious before approving.</p>
                   </div>
                 )}
 
-                <Section title="🏠 Property Details">
+                <Section title="Property Details">
                   <Row label="Type"          value={selected.property_type || "—"} />
                   <Row label="Price"         value={`$${selected.price}/month`} />
-                  <Row label="For" value={selected.gender_policy === "girls_only" ? "👧 Girls Only" : selected.gender_policy === "boys_only"  ? "👦 Boys Only" : selected.gender_policy === "mixed"      ? "🤝 Mixed" : "—" } />
+                  <Row label="For" value={selected.gender_policy === "girls_only" ? "Girls Only" : selected.gender_policy === "boys_only"  ? "Boys Only" : selected.gender_policy === "mixed"      ? "Mixed" : "—" } />
                   <Row label="Rooms"         value={selected.rooms || "—"} />
                   <Row label="Max Occupants" value={selected.max_occupants || "—"} />
                   <Row label="Address"       value={selected.address || "—"} />
                   <Row label="Coordinates"   value={selected.latitude ? `${selected.latitude.toFixed(5)}, ${selected.longitude.toFixed(5)}` : "—"} />
-                  {selected.latitude && <a href={`https://www.google.com/maps/search/?api=1&query=${selected.latitude},${selected.longitude}`} target="_blank" rel="noopener noreferrer" style={S.mapLink}>📍 Verify location on Google Maps →</a>}
+                  {selected.latitude && <a href={`https://www.google.com/maps/search/?api=1&query=${selected.latitude},${selected.longitude}`} target="_blank" rel="noopener noreferrer" style={S.mapLink}><Ico e="📍" /> Verify location on Google Maps →</a>}
                 </Section>
 
-                <Section title="📝 Description"><p style={S.descText}>{selected.description || "No description provided."}</p></Section>
+                <Section title="Description"><p style={S.descText}>{selected.description || "No description provided."}</p></Section>
 
                 {selected.amenities?.length > 0 && (
-                  <Section title="✨ Amenities">
+                  <Section title="Amenities">
                     <div style={S.amenityChips}>{selected.amenities.map(a => <span key={a} style={S.amenityChip}>{AMENITY_LABELS[a] || a}</span>)}</div>
                   </Section>
                 )}
 
-                <Section title="👤 Landlord Information">
+                <Section title="Landlord Information">
                   {landlordInfo === null ? <p style={{ color: "#9ca3af", fontSize: "14px" }}>Loading…</p> : (
                     <>
                       <Row label="Full Name" value={landlordInfo.full_name || "—"} />
@@ -260,7 +261,7 @@ function AdminDashboard() {
                       <Row label="WhatsApp"  value={landlordInfo.landlord_whatsapp || "—"} />
                       <Row label="Company"   value={landlordInfo.landlord_company || "—"} />
                       <Row label="Area"      value={landlordInfo.landlord_area || "—"} />
-                      {!landlordInfo.full_name && <p style={S.warningNote}>⚠️ Landlord has not completed their profile.</p>}
+                      {!landlordInfo.full_name && <p style={S.warningNote}><Ico e="⚠" /> Landlord has not completed their profile.</p>}
 
                       {selected.ownership_proof_url && (
                         <div style={{ marginTop: "12px" }}>
@@ -281,14 +282,14 @@ function AdminDashboard() {
                       )}
                       {!selected.ownership_proof_url && (
                         <div style={{ marginTop: "12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "8px", padding: "10px 14px", fontSize: "13px", color: "#dc2626", fontWeight: 600 }}>
-                          ⚠ No proof of ownership submitted
+                          <Ico e="⚠" /> No proof of ownership submitted
                         </div>
                       )}
                     </>
                   )}
                 </Section>
 
-                <Section title="✅ Verification Checklist">
+                <Section title="Verification Checklist">
                   <CheckItem label="Photos uploaded"        ok={selected.image_urls?.length > 0} />
                   <CheckItem label="Multiple photos"        ok={selected.image_urls?.length >= 2} warn />
                   <CheckItem label="Location pinned"        ok={!!selected.latitude} />
@@ -301,7 +302,7 @@ function AdminDashboard() {
                   <CheckItem label="Proof of ownership submitted" ok={!!selected.ownership_proof_url} />
                 </Section>
 
-                <Section title="🗒 Internal Notes (optional)">
+                <Section title="Internal Notes (optional)">
                   <textarea style={S.notesArea} placeholder="Add internal notes (not visible to landlord)…" value={adminNote} onChange={e => setAdminNote(e.target.value)} />
                 </Section>
 
@@ -309,8 +310,8 @@ function AdminDashboard() {
                   <div style={S.actionBox}>
                     {!showRejectBox ? (
                       <div style={S.actionRow}>
-                        <button style={S.rejectBtn} onClick={() => setShowRejectBox(true)}>✕ Reject Listing</button>
-                        <button style={{ ...S.approveBtn, ...(loading ? { opacity: 0.6 } : {}) }} onClick={handleApprove} disabled={loading}>{loading ? "Approving…" : "✅ Approve & Publish"}</button>
+                        <button style={S.rejectBtn} onClick={() => setShowRejectBox(true)}><Ico e="✕" /> Reject Listing</button>
+                        <button style={{ ...S.approveBtn, ...(loading ? { opacity: 0.6 } : {}) }} onClick={handleApprove} disabled={loading}>{loading ? "Approving…" : "Approve & Publish"}</button>
                       </div>
                     ) : (
                       <div style={S.rejectBox}>
@@ -330,11 +331,11 @@ function AdminDashboard() {
                     )}
                   </div>
                 )}
-                {selected.is_approved && <div style={S.alreadyApproved}>✅ This property is live and approved.</div>}
+                {selected.is_approved && <div style={S.alreadyApproved}><Ico e="✅" /> This property is live and approved.</div>}
               </div>
             ) : (
               <div style={S.emptyReview}>
-                <p style={{ fontSize: "48px", margin: "0 0 16px" }}>👈</p>
+                <p style={{ fontSize: "48px", margin: "0 0 16px" }}><Ico e="👈" /></p>
                 <p style={{ fontWeight: 700, color: "#374151" }}>Select a listing to review</p>
                 <p style={{ color: "#9ca3af", fontSize: "14px" }}>Click any property on the left to see its full details</p>
               </div>
@@ -346,9 +347,9 @@ function AdminDashboard() {
 
         {activeTab === "admins" && isSuperAdmin && (
           <div style={{ padding: "0 32px 32px" }}>
-            <h2 style={{ ...S.sectionTitle, marginTop: "8px" }}>👑 Admin Management</h2>
+            <h2 style={{ ...S.sectionTitle, marginTop: "8px" }}><Ico e="👑" /> Admin Management</h2>
             <div style={S.adminSearchCard}>
-              <p style={S.adminSearchTitle}>➕ Create New Admin Account</p>
+              <p style={S.adminSearchTitle}><Ico e="➕" /> Create New Admin Account</p>
               <p style={S.adminSearchSub}>Creates a brand new UniCrib admin account. The person can log in immediately.</p>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginBottom: "20px", width: "100%" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -365,10 +366,10 @@ function AdminDashboard() {
                   <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#9ca3af" }}>Share this with the new admin — they should change it after first login.</p>
                 </div>
               </div>
-              {createError   && <div style={S.createErrorBox}>⚠ {createError}</div>}
-              {createSuccess && <div style={S.createSuccessBox}>✅ {createSuccess}</div>}
+              {createError   && <div style={S.createErrorBox}><Ico e="⚠" /> {createError}</div>}
+              {createSuccess && <div style={S.createSuccessBox}><Ico e="✅" /> {createSuccess}</div>}
               <button style={{ ...S.approveBtn, width: "100%", padding: "13px", fontSize: "15px", ...(createLoading ? { opacity: 0.65, cursor: "not-allowed" } : {}) }} onClick={createAdmin} disabled={createLoading}>
-                {createLoading ? "Creating account…" : "👑 Create Admin Account"}
+                {createLoading ? "Creating account…" : "Create Admin Account"}
               </button>
             </div>
 
@@ -380,11 +381,11 @@ function AdminDashboard() {
                   <div style={S.adminAvatar}>{a.full_name?.charAt(0)?.toUpperCase() || "?"}</div>
                   <div>
                     <p style={{ margin: "0 0 3px", fontWeight: 700, fontSize: "15px", color: "#111827" }}>{a.full_name || "No name set"}</p>
-                    <p style={{ margin: 0, fontSize: "12px", color: "#9ca3af" }}>{a.is_super_admin ? "⭐ Super Admin" : "Admin"}</p>
+                    <p style={{ margin: 0, fontSize: "12px", color: "#9ca3af" }}>{a.is_super_admin ? "Super Admin" : "Admin"}</p>
                   </div>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                  {a.is_super_admin ? <span style={S.superBadge}>⭐ Super Admin</span> : <button style={S.removeAdminBtn} onClick={() => removeAdmin(a.id)}>Remove</button>}
+                  {a.is_super_admin ? <span style={S.superBadge}><Ico e="⭐" /> Super Admin</span> : <button style={S.removeAdminBtn} onClick={() => removeAdmin(a.id)}>Remove</button>}
                 </div>
               </div>
             ))}
@@ -393,13 +394,13 @@ function AdminDashboard() {
 
         {activeTab === "profiles" && isSuperAdmin && (
           <div style={{ padding: "0 32px 32px" }}>
-            <h2 style={{ ...S.sectionTitle, marginTop: "8px" }}>👥 Manage Profiles</h2>
+            <h2 style={{ ...S.sectionTitle, marginTop: "8px" }}><Ico e="👥" /> Manage Profiles</h2>
 
             {/* Search + filter bar */}
             <div style={{ display: "flex", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
               <input
                 style={{ flex: 1, minWidth: "200px", padding: "10px 14px", borderRadius: "10px", border: "1.5px solid #e5e7eb", fontSize: "14px", outline: "none", fontFamily: "inherit" }}
-                placeholder="🔍 Search by name or phone…"
+                placeholder="Search by name or phone…"
                 value={profileSearch}
                 onChange={e => setProfileSearch(e.target.value)}
               />
@@ -474,7 +475,7 @@ function AdminDashboard() {
                       background: p.role_id === 2 ? "#fef3c7" : "#e6f4f1",
                       color:      p.role_id === 2 ? "#d97706"  : "#0f766e",
                     }}>
-                      {p.role_id === 2 ? "🏠 Landlord" : "🎓 Student"}
+                      {p.role_id === 2 ? "Landlord" : "Student"}
                     </span>
 
                     {p.role_id === 2 && (
@@ -483,7 +484,7 @@ function AdminDashboard() {
                         background: p.verification_status === "verified" ? "#dcfce7" : p.verification_status === "pending" ? "#fef3c7" : "#f3f4f6",
                         color:      p.verification_status === "verified" ? "#16a34a" : p.verification_status === "pending" ? "#d97706" : "#9ca3af",
                       }}>
-                        {p.verification_status === "verified" ? "✅ Verified" : p.verification_status === "pending" ? "⏳ Pending" : "Unverified"}
+                        {p.verification_status === "verified" ? "Verified" : p.verification_status === "pending" ? "⏳ Pending" : "Unverified"}
                       </span>
                     )}
 
@@ -497,7 +498,7 @@ function AdminDashboard() {
                       disabled={deletingProfile === p.id}
                       onClick={() => deleteProfile(p.id, p.role_id)}
                     >
-                      {deletingProfile === p.id ? "Deleting…" : "🗑 Delete"}
+                      {deletingProfile === p.id ? "Deleting…" : "Delete"}
                     </button>
                   </div>
                 </div>
@@ -512,7 +513,7 @@ function AdminDashboard() {
               return matchesRole && matchesSearch;
             }).length === 0 && (
               <div style={{ textAlign: "center", padding: "48px 20px", color: "#9ca3af" }}>
-                <p style={{ fontSize: "36px", margin: "0 0 12px" }}>🔍</p>
+                <p style={{ fontSize: "36px", margin: "0 0 12px" }}><Ico e="🔍" /></p>
                 <p style={{ fontWeight: 700 }}>No profiles found</p>
               </div>
             )}
@@ -533,7 +534,7 @@ function Row({ label, value }) {
 
 function CheckItem({ label, ok, warn }) {
   const color = ok ? "#16a34a" : warn ? "#d97706" : "#dc2626";
-  const icon  = ok ? "✓" : warn ? "!" : "✕";
+  const icon  = ok ? <Ico e="✓" /> : warn ? "!" : <Ico e="✕" />;
   return (
     <div style={S.checkItem}>
       <span style={{ ...S.checkIcon, background: ok ? "#dcfce7" : warn ? "#fef3c7" : "#fee2e2", color }}>{icon}</span>

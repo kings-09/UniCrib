@@ -1,6 +1,7 @@
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
+import Ico from "../components/Ico";
 
 export default function DashboardLayout({ children }) {
   const { role } = useAuth();
@@ -16,7 +17,7 @@ export default function DashboardLayout({ children }) {
       
       {/* SIDEBAR */}
       <div style={styles.sidebar}>
-        <h2>🏠 UniCrib</h2>
+        <h2><Ico e="🏠" /> UniCrib</h2>
 
         <div style={styles.menu}>
           {role === 1 && (
