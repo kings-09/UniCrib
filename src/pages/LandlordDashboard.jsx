@@ -4,6 +4,9 @@ import { useNavigate } from "react-router-dom";
 import { StatCard, sharedStyles as S } from "../components/DashboardShared";
 import LandlordVerification from "../pages/LandlordVerification";
 import Ico from "../components/Ico";
+import { ContactHelp } from "./landlord/ContactHelp";
+import { RequestsTab } from "./landlord/RequestsTab";
+import { PropertiesTab } from "./landlord/PropertiesTab";
 
 function LandlordDashboard({ user }) {
   const [properties,   setProperties]   = useState([]);
@@ -294,251 +297,18 @@ function LandlordDashboard({ user }) {
               <StatCard icon={<Ico e="✅" />} label="Approved"          value={properties.filter(p => p.is_approved).length}        color="#dcfce7" />
             </div>
 
-            {activeTab === "properties" && (
-              <div style={S.section}>
-                <h2 style={S.sectionTitle}>My Properties</h2>
-                <div style={S.propertyGrid}>
-                  {properties.map(property => (
-                    <div key={property.id} style={S.card}>
-                      {property.image_urls?.length > 0 && (
-                        <div style={S.imgWrap}>
-                          <img src={property.image_urls[imageIndexes[property.id] || 0]} alt="Property" style={S.cardImg} />
-                          {property.image_urls.length > 1 && (
-                            <>
-                              <button style={S.arrowL} onClick={() => prevImg(property.id, property.image_urls.length)}>◀</button>
-                              <button style={S.arrowR} onClick={() => nextImg(property.id, property.image_urls.length)}>▶</button>
-                            </>
-                          )}
-                          <span style={property.is_full ? S.overlayBadgeRed : S.overlayBadgeGreen}>
-                            {property.is_full ? "FULL" : "AVAILABLE"}
-                          </span>
-                        </div>
-                      )}
-                      {editingId === property.id ? (
-                        <div style={{ padding: "12px" }}>
-                          <input style={S.filterInput} value={editTitle} onChange={e => setEditTitle(e.target.value)} placeholder="Title" />
-                          <input style={{ ...S.filterInput, marginTop: "8px" }} value={editPrice} onChange={e => setEditPrice(e.target.value)} placeholder="Price" />
-                          <button style={{ ...S.primaryBtn, marginTop: "8px" }} onClick={() => saveEdit(property.id)}>Save</button>
-                        </div>
-                      ) : (
-                        <div style={{ padding: "12px" }}>
-                          <h4 style={{ margin: "0 0 4px" }}>{property.title}</h4>
-                          <p style={{ color: "#0f766e", fontWeight: 700, margin: "0 0 4px" }}>${property.price}/mo</p>
-                          <p style={{ fontSize: "13px", color: property.is_approved ? "#16a34a" : "#f59e0b", margin: 0 }}>
-                            {property.is_approved ? "Approved" : "⏳ Pending Approval"}
-                          </p>
-                        </div>
-                      )}
-                      <div style={{ ...S.actionRow, padding: "0 12px 12px" }}>
-                        <button style={S.editBtn} onClick={() => { setEditingId(property.id); setEditTitle(property.title); setEditPrice(property.price); }}>Edit</button>
-                        <button style={S.deleteBtn} onClick={() => deleteProperty(property.id)}>Delete</button>
-                        <button style={S.toggleBtn} onClick={() => toggleFull(property)}>{property.is_full ? "Mark Available" : "Mark Full"}</button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            {activeTab === "properties" && <PropertiesTab deleteProperty={deleteProperty} editPrice={editPrice} editTitle={editTitle} editingId={editingId} imageIndexes={imageIndexes} nextImg={nextImg} prevImg={prevImg} properties={properties} saveEdit={saveEdit} setEditPrice={setEditPrice} setEditTitle={setEditTitle} setEditingId={setEditingId} toggleFull={toggleFull} />}
 
             {activeTab === "verify" && (
               <LandlordVerification onVerified={(status) => console.log("Status:", status)} />
             )}
 
-            {activeTab === "requests" && (
-              <div style={S.section}>
-                <h2 style={S.sectionTitle}>Booking Requests</h2>
-                {requests.length === 0 && <p style={{ color: "#9ca3af" }}>No booking requests yet.</p>}
-                {requests.map(req => (
-                  <div key={req.id} style={S.requestCard}>
-                    <div>
-                      <p style={S.requestProp}>
-                        {req.properties?.title}
-                        {req.property_rooms?.room_number && (
-                          <span style={{ color: "#0f766e", fontWeight: 700 }}> · {req.property_rooms.room_number}</span>
-                        )}
-                      </p>
-                      <span style={req.status === "approved" ? S.badgeGreen : req.status === "rejected" ? S.badgeRed : S.badgeYellow}>
-                        {req.status.toUpperCase()}
-                      </span>
-                    </div>
-                    {req.status === "pending" && (
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                        <button style={S.acceptBtn} onClick={() => updateRequestStatus(req.id, "approved")}>Accept</button>
-                        <button style={S.rejectBtn} onClick={() => updateRequestStatus(req.id, "rejected")}>Reject</button>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+            {activeTab === "requests" && <RequestsTab properties={properties} requests={requests} updateRequestStatus={updateRequestStatus} />}
           </div>
         </main>
 
         <ContactHelp />
       </div>
-    </>
-  );
-}
-
-export function ContactHelp() {
-  const [open, setOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-
-  const handleSend = async () => {
-    if (!message.trim()) return;
-    setSending(true);
-
-    const { data: { user } } = await supabase.auth.getUser();
-
-    const { error } = await supabase.from("contact_messages").insert([{
-      user_id: user?.id || null,
-      name: name.trim() || "Anonymous",
-      message: message.trim(),
-      created_at: new Date().toISOString(),
-    }]);
-
-    if (error) {
-      alert("Failed to send message. Please contact us directly.");
-    } else {
-      setSent(true);
-      setTimeout(() => {
-        setSent(false);
-        setMessage("");
-        setName("");
-        setOpen(false);
-      }, 3000);
-    }
-
-    setSending(false);
-  };
-
-  return (
-    <>
-      <button
-        onClick={() => setOpen(true)}
-        style={{
-          position: "fixed", bottom: "24px", right: "24px", zIndex: 1000,
-          width: "52px", height: "52px", borderRadius: "50%",
-          background: "#0f766e",
-          border: "none", cursor: "pointer", boxShadow: "0 4px 20px rgba(15,118,110,0.4)",
-          fontSize: "22px", display: "flex", alignItems: "center", justifyContent: "center",
-          transition: "transform 0.2s",
-        }}
-        onMouseEnter={e => e.currentTarget.style.transform = "scale(1.1)"}
-        onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
-        title="Help & Contact"
-      >
-        <Ico e="💬" />
-      </button>
-
-      {open && (
-        <div
-          style={{
-            position: "fixed", inset: 0, background: "rgba(0,0,0,0.4)",
-            zIndex: 2000, display: "flex", alignItems: "flex-end",
-            justifyContent: "flex-end", padding: "24px",
-          }}
-          onClick={() => setOpen(false)}
-        >
-          <div
-            style={{
-              background: "white", borderRadius: "20px", padding: "28px",
-              width: "100%", maxWidth: "380px",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.15)",
-              display: "flex", flexDirection: "column", gap: "16px",
-            }}
-            onClick={e => e.stopPropagation()}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-              <div>
-                <h3 style={{ margin: "0 0 4px", fontSize: "18px", fontWeight: 900, color: "#111827" }}>
-                  <Ico e="💬" /> Help & Contact
-                </h3>
-                <p style={{ margin: 0, fontSize: "13px", color: "#9ca3af" }}>
-                  We usually respond within a few hours
-                </p>
-              </div>
-              <button
-                onClick={() => setOpen(false)}
-                style={{ background: "none", border: "none", fontSize: "18px", cursor: "pointer", color: "#9ca3af", padding: "0" }}
-              ><Ico e="✕" /></button>
-            </div>
-
-            <div style={{
-              background: "#f4faf8", borderRadius: "12px", padding: "14px 16px",
-              display: "flex", flexDirection: "column", gap: "8px",
-            }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 800, color: "#0f766e", letterSpacing: "0.06em" }}>
-                REACH US DIRECTLY
-              </p>
-              <a href="tel:+263786206633"
-                style={{ display: "flex", alignItems: "center", gap: "8px", color: "#111827", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
-                <Ico e="📞" /> +263 78 620 6633
-              </a>
-              <a href="mailto:kinglevchanda@gmail.com" style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0f766e", textDecoration: "none", fontSize: "14px", fontWeight: 600, wordBreak: "break-all" }}>
-                <Ico e="✉" /> kinglevchanda@gmail.com
-              </a>
-            </div>
-
-            {!sent ? (
-              <>
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                  <p style={{ margin: 0, fontSize: "12px", fontWeight: 800, color: "#9ca3af", letterSpacing: "0.06em" }}>
-                    OR SEND A MESSAGE
-                  </p>
-                  <input
-                    style={{
-                      padding: "10px 14px", borderRadius: "10px",
-                      border: "1.5px solid #e5e7eb", fontSize: "14px",
-                      outline: "none", fontFamily: "inherit",
-                    }}
-                    placeholder="Your name (optional)"
-                    value={name}
-                    onChange={e => setName(e.target.value)}
-                  />
-                  <textarea
-                    style={{
-                      padding: "10px 14px", borderRadius: "10px",
-                      border: "1.5px solid #e5e7eb", fontSize: "14px",
-                      outline: "none", fontFamily: "inherit",
-                      minHeight: "100px", resize: "vertical",
-                    }}
-                    placeholder="Describe your issue or question…"
-                    value={message}
-                    onChange={e => setMessage(e.target.value)}
-                  />
-                </div>
-                <button
-                  onClick={handleSend}
-                  disabled={sending || !message.trim()}
-                  style={{
-                    padding: "12px", borderRadius: "12px", border: "none",
-                    background: message.trim()
-                      ? "#0f766e"
-                      : "#e5e7eb",
-                    color: message.trim() ? "white" : "#9ca3af",
-                    fontWeight: 800, fontSize: "15px", cursor: message.trim() ? "pointer" : "not-allowed",
-                  }}
-                >
-                  {sending ? "Sending…" : "Send Message "}
-                </button>
-              </>
-            ) : (
-              <div style={{
-                textAlign: "center", padding: "24px 0",
-                display: "flex", flexDirection: "column", alignItems: "center", gap: "10px",
-              }}>
-                <span style={{ fontSize: "40px" }}><Ico e="✅" /></span>
-                <p style={{ margin: 0, fontWeight: 800, color: "#111827", fontSize: "16px" }}>Message sent!</p>
-                <p style={{ margin: 0, fontSize: "13px", color: "#9ca3af" }}>We'll get back to you soon.</p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }
