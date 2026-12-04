@@ -96,7 +96,6 @@ const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    flexWrap: "wrap",
     gap: "12px",
     boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
   },
@@ -104,7 +103,6 @@ const styles = {
   left: {
     display: "flex",
     alignItems: "center",
-    flexWrap: "wrap",
     gap: "12px",
     minWidth: 0,
   },
@@ -113,7 +111,6 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    flexWrap: "wrap",
     minWidth: 0,
   },
 

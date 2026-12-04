@@ -475,7 +475,7 @@ function StudentDashboard({ user: propUser }) {
             <>
               <div style={S.statsGrid}>
                 <StatCard icon="💰" label="Monthly Rent"      value={confirmedPaid ? `$${confirmedPaid.amount || "0.00"}` : "$0.00"} color="#fef3c7" />
-                <StatCard icon="👥" label="Roommate Matches"  value="0"                    color="#ede9fe" />
+                <StatCard icon="👥" label="Roommate Matches"  value="0"                    color="#e6f4f1" />
                 <StatCard icon="📋" label="Pending Requests"  value={pendingCount}         color="#fee2e2" />
                 <StatCard icon="🏠" label="Available Listings" value={`${properties.length}+`} color="#dcfce7" />
               </div>
@@ -551,7 +551,7 @@ function StudentDashboard({ user: propUser }) {
                     <div key={req.id} style={{
                       ...S.requestCard,
                       border: isPaid ? "1.5px solid #bbf7d0" :
-                              needsPay ? "1.5px solid #7c3aed" :
+                              needsPay ? "1.5px solid #0f766e" :
                               isRejected ? "1.5px solid #fecaca" : "1.5px solid #e5e7eb",
                       flexDirection: "column",
                       gap: "10px",
@@ -561,11 +561,11 @@ function StudentDashboard({ user: propUser }) {
                           <p style={{ ...S.requestProp, marginBottom: "4px" }}>
                             {req.properties?.title}
                             {req.property_rooms?.room_number && (
-                              <span style={{ color: "#7c3aed", fontWeight: 700 }}> · {req.property_rooms.room_number}</span>
+                              <span style={{ color: "#0f766e", fontWeight: 700 }}> · {req.property_rooms.room_number}</span>
                             )}
                           </p>
                           {isPending  && <span style={S.badgeYellow}>⏳ Awaiting landlord approval</span>}
-                          {isApproved && !isPaid && <span style={{ ...S.badgeYellow, background: "#ede9fe", color: "#7c3aed" }}>✅ Approved — deposit required</span>}
+                          {isApproved && !isPaid && <span style={{ ...S.badgeYellow, background: "#e6f4f1", color: "#0f766e" }}>✅ Approved — deposit required</span>}
                           {isRejected && <span style={S.badgeRed}>❌ Request declined</span>}
                           {isPaid     && <span style={S.badgeGreen}>🏠 Booking confirmed & paid</span>}
                         </div>
@@ -619,7 +619,7 @@ function StudentDashboard({ user: propUser }) {
                         <p style={S.requestProp}>
                           {req.properties?.title}
                           {req.property_rooms?.room_number && (
-                            <span style={{ color: "#7c3aed", fontWeight: 700 }}> · {req.property_rooms.room_number}</span>
+                            <span style={{ color: "#0f766e", fontWeight: 700 }}> · {req.property_rooms.room_number}</span>
                           )}
                         </p>
                         <span style={req.payment_status === "paid" ? S.badgeGreen : S.badgeYellow}>
@@ -672,7 +672,7 @@ function StudentDashboard({ user: propUser }) {
             </div>
 
             <h2 style={{ margin: "0 0 4px" }}>{selectedProperty.title}</h2>
-            <p style={{ fontSize: "22px", fontWeight: 700, color: "#7c3aed", margin: "0 0 12px" }}>
+            <p style={{ fontSize: "22px", fontWeight: 700, color: "#0f766e", margin: "0 0 12px" }}>
               ${selectedProperty.price}<span style={{ fontSize: "14px", color: "#6b7280", fontWeight: 400 }}>/month</span>
             </p>
             <p style={{ color: "#4b5563", lineHeight: 1.6 }}>{selectedProperty.description}</p>
@@ -844,7 +844,7 @@ function StudentDashboard({ user: propUser }) {
                               <span style={{ fontSize: "11px", color: "#9ca3af" }}>{room.description}</span>
                             )}
                             {room.price && room.price !== selectedProperty.price && (
-                              <span style={{ fontSize: "13px", fontWeight: 800, color: "#7c3aed" }}>
+                              <span style={{ fontSize: "13px", fontWeight: 800, color: "#0f766e" }}>
                                 ${room.price}/mo
                               </span>
                             )}
@@ -971,7 +971,7 @@ function getSharedTags(a, b) {
 
 function scoreMeta(score) {
   if (score >= 80) return { label: "Excellent match", color: "#16a34a", bg: "#dcfce7" };
-  if (score >= 60) return { label: "Good match",      color: "#7c3aed", bg: "#ede9fe" };
+  if (score >= 60) return { label: "Good match",      color: "#0f766e", bg: "#e6f4f1" };
   if (score >= 40) return { label: "Fair match",      color: "#d97706", bg: "#fef3c7" };
   return               { label: "Low match",          color: "#dc2626", bg: "#fee2e2" };
 }
@@ -1067,7 +1067,7 @@ function MyRoommates() {
 
   const scoreColor = (s) => {
     if (s >= 80) return { bg: "#dcfce7", color: "#16a34a", label: "Excellent" };
-    if (s >= 60) return { bg: "#ede9fe", color: "#7c3aed", label: "Good"      };
+    if (s >= 60) return { bg: "#e6f4f1", color: "#0f766e", label: "Good"      };
     if (s >= 40) return { bg: "#fef3c7", color: "#d97706", label: "Fair"      };
     return             { bg: "#fee2e2", color: "#dc2626", label: "Low"        };
   };
@@ -1075,7 +1075,7 @@ function MyRoommates() {
   if (loading) return (
     <div style={RM.centered}>
       <div style={RM.spinner} />
-      <p style={{ color: "#7c3aed", fontWeight: 600, margin: 0 }}>Loading your roommates…</p>
+      <p style={{ color: "#0f766e", fontWeight: 600, margin: 0 }}>Loading your roommates…</p>
     </div>
   );
 
@@ -1322,7 +1322,7 @@ function StudentProfile({ onDeleted }) {
   const completionPct = Math.round((completionFields.filter(f => f && String(f).trim()).length / completionFields.length) * 100);
 
   if (loading) return (
-    <div style={PS.loadingWrap}><div style={PS.spinner} /><p style={{ color: "#7c3aed", fontWeight: 600, margin: 0 }}>Loading your profile…</p></div>
+    <div style={PS.loadingWrap}><div style={PS.spinner} /><p style={{ color: "#0f766e", fontWeight: 600, margin: 0 }}>Loading your profile…</p></div>
   );
 
   return (
@@ -1511,7 +1511,7 @@ function PropertyCard({ property, selectedInstitution, calculateDistance, onClic
             {property.gender_policy === "girls_only" ? "👧 Girls Only" : property.gender_policy === "boys_only" ? "👦 Boys Only" : "🤝 Mixed"}
           </span>
         )}
-        <p style={{ color: "#7c3aed", fontWeight: 700, margin: "0 0 6px" }}>
+        <p style={{ color: "#0f766e", fontWeight: 700, margin: "0 0 6px" }}>
           ${property.price}<span style={{ fontSize: "12px", color: "#9ca3af", fontWeight: 400 }}>/mo</span>
         </p>
         {selectedInstitution && (
@@ -1531,16 +1531,16 @@ const RM = {
   header: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", paddingTop: "24px", flexWrap: "wrap", gap: "12px" },
   headerTitle: { fontSize: "20px", fontWeight: 900, color: "#111827", margin: "0 0 4px" },
   headerSub: { fontSize: "14px", color: "#6b7280", margin: 0 },
-  propertyChip: { background: "#ede9fe", color: "#7c3aed", padding: "8px 16px", borderRadius: "20px", fontSize: "13px", fontWeight: 700, whiteSpace: "nowrap" },
+  propertyChip: { background: "#e6f4f1", color: "#0f766e", padding: "8px 16px", borderRadius: "20px", fontSize: "13px", fontWeight: 700, whiteSpace: "nowrap" },
   myPrefsCard: { background: "white", borderRadius: "14px", border: "1px solid #e5e7eb", padding: "16px 20px" },
   myPrefsTitle: { fontSize: "12px", fontWeight: 800, color: "#9ca3af", letterSpacing: "0.08em", margin: "0 0 10px" },
   myPrefsTags: { display: "flex", flexWrap: "wrap", gap: "8px" },
-  prefTag: { background: "#f5f3ff", color: "#7c3aed", padding: "5px 12px", borderRadius: "20px", fontSize: "13px", fontWeight: 600, border: "1px solid #ede9fe" },
+  prefTag: { background: "#f4faf8", color: "#0f766e", padding: "5px 12px", borderRadius: "20px", fontSize: "13px", fontWeight: 600, border: "1px solid #e6f4f1" },
   resultsCount: { fontSize: "13px", color: "#9ca3af", fontWeight: 600, margin: 0 },
   matchGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "20px" },
   matchCard: { background: "white", borderRadius: "16px", border: "1px solid #e5e7eb", padding: "20px", boxShadow: "0 2px 12px rgba(0,0,0,0.04)", display: "flex", flexDirection: "column", gap: "10px" },
   matchCardTop: { display: "flex", justifyContent: "space-between", alignItems: "flex-start" },
-  matchAvatar: { width: "52px", height: "52px", borderRadius: "50%", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", fontSize: "20px", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" },
+  matchAvatar: { width: "52px", height: "52px", borderRadius: "50%", background: "#0f766e", color: "white", fontSize: "20px", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" },
   scoreBadge: { display: "flex", flexDirection: "column", alignItems: "flex-end", padding: "8px 12px", borderRadius: "12px" },
   scorePct: { fontSize: "20px", fontWeight: 900, lineHeight: 1 },
   scoreLabel: { fontSize: "11px", fontWeight: 700, marginTop: "2px" },
@@ -1565,13 +1565,13 @@ const RM = {
   emptyTitle: { fontSize: "18px", fontWeight: 800, color: "#111827", margin: "0 0 8px" },
   emptySub: { fontSize: "14px", color: "#9ca3af", lineHeight: 1.7, margin: "0 0 24px", maxWidth: "400px", marginLeft: "auto", marginRight: "auto" },
   centered: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "80px 20px", gap: "16px", textAlign: "center" },
-  spinner: { width: "32px", height: "32px", border: "3px solid #ede9fe", borderTop: "3px solid #7c3aed", borderRadius: "50%", animation: "spin 0.8s linear infinite" },
+  spinner: { width: "32px", height: "32px", border: "3px solid #e6f4f1", borderTop: "3px solid #0f766e", borderRadius: "50%", animation: "spin 0.8s linear infinite" },
 };
 
 /* ── Student profile styles ── */
 const PS = {
   page: { display: "flex", flexDirection: "column", minHeight: "100%" },
-  hero: { background: "linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%)", padding: "32px 32px 48px" },
+  hero: { background: "#0f766e", padding: "32px 32px 48px" },
   heroInner: { display: "flex", alignItems: "center", gap: "24px", flexWrap: "wrap" },
   avatarWrap: { position: "relative", flexShrink: 0 },
   avatar: { width: "72px", height: "72px", borderRadius: "50%", background: "rgba(255,255,255,0.25)", border: "3px solid rgba(255,255,255,0.5)", color: "white", fontSize: "28px", fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center" },
@@ -1586,7 +1586,7 @@ const PS = {
   completionFill: { height: "100%", background: "white", borderRadius: "4px", transition: "width 0.5s ease" },
   sectionTabs: { display: "flex", background: "white", borderBottom: "1px solid #e5e7eb", padding: "0 32px", marginTop: "-1px" },
   sectionTab: { padding: "14px 20px", border: "none", background: "transparent", cursor: "pointer", fontSize: "14px", color: "#6b7280", fontWeight: 600, borderBottom: "2px solid transparent", display: "flex", alignItems: "center", gap: "6px" },
-  sectionTabActive: { color: "#7c3aed", borderBottom: "2px solid #7c3aed" },
+  sectionTabActive: { color: "#0f766e", borderBottom: "2px solid #0f766e" },
   body: { padding: "28px 32px", display: "flex", flexDirection: "column", gap: "24px" },
   card: { background: "white", borderRadius: "16px", border: "1px solid #e5e7eb", padding: "28px" },
   cardTitle: { fontSize: "17px", fontWeight: 800, color: "#111827", margin: "0 0 4px" },
@@ -1597,15 +1597,15 @@ const PS = {
   row2: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" },
   optionRow: { display: "flex", gap: "8px", flexWrap: "wrap" },
   optionBtn: { padding: "10px 16px", borderRadius: "10px", border: "1.5px solid #e5e7eb", background: "white", fontSize: "14px", fontWeight: 600, color: "#374151", cursor: "pointer" },
-  optionBtnActive: { border: "1.5px solid #7c3aed", background: "#faf5ff", color: "#7c3aed" },
+  optionBtnActive: { border: "1.5px solid #0f766e", background: "#f4faf8", color: "#0f766e" },
   toggleRow: { display: "flex", gap: "12px", flexWrap: "wrap" },
   toggleBtn: { display: "flex", alignItems: "center", gap: "10px", padding: "10px 16px", borderRadius: "10px", border: "1.5px solid #e5e7eb", background: "white", cursor: "pointer" },
-  toggleBtnOn: { border: "1.5px solid #ede9fe", background: "#faf5ff", color: "#7c3aed" },
+  toggleBtnOn: { border: "1.5px solid #e6f4f1", background: "#f4faf8", color: "#0f766e" },
   toggleTrack: { width: "36px", height: "20px", borderRadius: "10px", background: "#d1d5db", position: "relative", transition: "background 0.2s", flexShrink: 0 },
-  toggleTrackOn: { background: "#7c3aed" },
+  toggleTrackOn: { background: "#0f766e" },
   toggleThumb: { position: "absolute", top: "2px", left: "2px", width: "16px", height: "16px", borderRadius: "50%", background: "white", transition: "left 0.2s" },
   toggleThumbOn: { left: "18px" },
-  saveBtn: { width: "100%", padding: "13px", borderRadius: "12px", border: "none", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", fontWeight: 800, fontSize: "15px", cursor: "pointer" },
+  saveBtn: { width: "100%", padding: "13px", borderRadius: "12px", border: "none", background: "#0f766e", color: "white", fontWeight: 800, fontSize: "15px", cursor: "pointer" },
   saveBtnLoading: { opacity: 0.65, cursor: "not-allowed" },
   errorBox: { background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "10px", padding: "12px 16px", color: "#dc2626", fontSize: "14px", marginBottom: "16px" },
   successBox: { background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "10px", padding: "12px 16px", color: "#16a34a", fontSize: "14px", marginBottom: "16px" },
@@ -1618,7 +1618,7 @@ const PS = {
   cancelDeleteBtn: { flex: 1, padding: "11px", borderRadius: "10px", border: "1.5px solid #e5e7eb", background: "white", color: "#374151", fontWeight: 700, fontSize: "14px", cursor: "pointer" },
   confirmDeleteBtn: { flex: 2, padding: "11px", borderRadius: "10px", border: "none", background: "#dc2626", color: "white", fontWeight: 800, fontSize: "14px", cursor: "pointer" },
   loadingWrap: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "400px", gap: "16px" },
-  spinner: { width: "32px", height: "32px", border: "3px solid #ede9fe", borderTop: "3px solid #7c3aed", borderRadius: "50%", animation: "spin 0.8s linear infinite" },
+  spinner: { width: "32px", height: "32px", border: "3px solid #e6f4f1", borderTop: "3px solid #0f766e", borderRadius: "50%", animation: "spin 0.8s linear infinite" },
 };
 
 export default StudentDashboard;

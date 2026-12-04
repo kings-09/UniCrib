@@ -72,6 +72,7 @@ const styles = {
   menu: {
     display: "flex",
     flexDirection: "column",
+    flexWrap: "wrap",
     gap: "10px",
     margin: "20px 0",
   },

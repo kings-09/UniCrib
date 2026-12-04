@@ -170,7 +170,7 @@ function AdminDashboard() {
         <div style={S.statsGrid}>
           <StatCard icon="⏳" label="Pending Review" value={pending.length}                   color="#fef3c7" />
           <StatCard icon="✅" label="Approved"        value={approved.length}                  color="#dcfce7" />
-          <StatCard icon="🏠" label="Total Listings"  value={pending.length + approved.length} color="#ede9fe" />
+          <StatCard icon="🏠" label="Total Listings"  value={pending.length + approved.length} color="#e6f4f1" />
           {isSuperAdmin && <StatCard icon="👑" label="Total Admins" value={admins.length} color="#fce7f3" />}
         </div>
 
@@ -417,7 +417,7 @@ function AdminDashboard() {
             {/* Stats row */}
             <div style={{ display: "flex", gap: "12px", marginBottom: "24px", flexWrap: "wrap" }}>
               {[
-                { label: "Total Users",  value: profiles.length,                              color: "#ede9fe" },
+                { label: "Total Users",  value: profiles.length,                              color: "#e6f4f1" },
                 { label: "Students",     value: profiles.filter(p => p.role_id === 1).length, color: "#dbeafe" },
                 { label: "Landlords",    value: profiles.filter(p => p.role_id === 2).length, color: "#fef3c7" },
                 { label: "Verified",     value: profiles.filter(p => p.verification_status === "verified").length, color: "#dcfce7" },
@@ -449,7 +449,7 @@ function AdminDashboard() {
                     {/* Avatar */}
                     <div style={{
                       width: "40px", height: "40px", borderRadius: "50%", flexShrink: 0,
-                      background: p.role_id === 2 ? "linear-gradient(135deg,#f59e0b,#d97706)" : "linear-gradient(135deg,#7c3aed,#4f46e5)",
+                      background: p.role_id === 2 ? "#d97706" : "#0f766e",
                       color: "white", fontWeight: 800, fontSize: "16px",
                       display: "flex", alignItems: "center", justifyContent: "center",
                     }}>
@@ -471,8 +471,8 @@ function AdminDashboard() {
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                     <span style={{
                       padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 700,
-                      background: p.role_id === 2 ? "#fef3c7" : "#ede9fe",
-                      color:      p.role_id === 2 ? "#d97706"  : "#7c3aed",
+                      background: p.role_id === 2 ? "#fef3c7" : "#e6f4f1",
+                      color:      p.role_id === 2 ? "#d97706"  : "#0f766e",
                     }}>
                       {p.role_id === 2 ? "🏠 Landlord" : "🎓 Student"}
                     </span>

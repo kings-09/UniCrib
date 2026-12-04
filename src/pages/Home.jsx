@@ -167,7 +167,7 @@ export default function Home() {
       </section>
 
       {/* ── LISTINGS PREVIEW ── */}
-      <section id="listings" style={{ ...S.section, backgroundColor: "#f8f7ff" }}>
+      <section id="listings" style={{ ...S.section, backgroundColor: "#f7f9f8" }}>
         <div style={S.sectionInner}>
           <p style={S.sectionEyebrow}>SAMPLE LISTINGS</p>
           <h2 style={S.sectionTitle}>Properties near your campus</h2>
@@ -239,7 +239,7 @@ export default function Home() {
 }
 
 const S = {
-  page: { fontFamily: "'Segoe UI', sans-serif", backgroundColor: "#ffffff", color: "#111827", overflowX: "hidden" },
+  page: { fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif", backgroundColor: "#ffffff", color: "#111827", overflowX: "hidden" },
 
   /* Nav */
   nav: { position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)", borderBottom: "1px solid #e5e7eb" },
@@ -254,7 +254,7 @@ const S = {
     flexWrap: "wrap",
     gap: "10px",
   },  
-  navLogo: { fontSize: "20px", fontWeight: 800, color: "#7c3aed" },
+  navLogo: { fontSize: "20px", fontWeight: 800, color: "#0f766e" },
   navLinks: {
     display: "flex",
     gap: "20px",
@@ -266,13 +266,13 @@ const S = {
     gap: "10px",
     flexWrap: "wrap",
   },  
-  navBtnOutline: { padding: "8px 18px", border: "1.5px solid #7c3aed", borderRadius: "10px", background: "transparent", color: "#7c3aed", fontWeight: 700, cursor: "pointer", fontSize: "14px" },
-  navBtnFill: { padding: "8px 18px", border: "none", borderRadius: "10px", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", fontWeight: 700, cursor: "pointer", fontSize: "14px" },
+  navBtnOutline: { padding: "8px 18px", border: "1.5px solid #0f766e", borderRadius: "10px", background: "transparent", color: "#0f766e", fontWeight: 700, cursor: "pointer", fontSize: "14px" },
+  navBtnFill: { padding: "8px 18px", border: "none", borderRadius: "10px", background: "#0f766e", color: "white", fontWeight: 700, cursor: "pointer", fontSize: "14px" },
 
   /* Hero */
   hero: { position: "relative", height: "100vh", minHeight: "600px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" },
   heroBg: { position: "absolute", inset: 0, backgroundSize: "cover", backgroundPosition: "center" },
-  heroOverlay: { position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(44,20,90,0.78) 0%, rgba(30,27,75,0.65) 100%)" },
+  heroOverlay: { position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,38,36,0.72) 0%, rgba(10,38,36,0.62) 100%)" },
   heroContent: {
     position: "relative",
     zIndex: 2,
@@ -290,7 +290,7 @@ const S = {
     flexWrap: "wrap",
     marginBottom: "48px",
   },  
-  heroPrimaryBtn: { padding: "14px 28px", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", border: "none", borderRadius: "12px", fontWeight: 800, fontSize: "16px", cursor: "pointer" },
+  heroPrimaryBtn: { padding: "14px 28px", background: "#0f766e", color: "white", border: "none", borderRadius: "12px", fontWeight: 800, fontSize: "16px", cursor: "pointer" },
   heroOutlineBtn: { padding: "14px 28px", background: "rgba(255,255,255,0.12)", color: "white", border: "2px solid rgba(255,255,255,0.5)", borderRadius: "12px", fontWeight: 700, fontSize: "16px", cursor: "pointer" },
   heroStats: {
     display: "flex",
@@ -307,7 +307,7 @@ const S = {
   /* Sections */
   section: { padding: "88px 24px" },
   sectionInner: { maxWidth: "1180px", margin: "0 auto" },
-  sectionEyebrow: { fontSize: "12px", fontWeight: 800, color: "#7c3aed", letterSpacing: "0.12em", marginBottom: "12px" },
+  sectionEyebrow: { fontSize: "12px", fontWeight: 800, color: "#0f766e", letterSpacing: "0.12em", marginBottom: "12px" },
   sectionTitle: { fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, color: "#111827", margin: "0 0 48px", lineHeight: 1.2, letterSpacing: "-0.5px" },
 
   /* Features */
@@ -316,7 +316,7 @@ const S = {
     gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
     gap: "24px",
   },  
-  featureCard: { background: "#faf9ff", border: "1px solid #ede9fe", borderRadius: "16px", padding: "28px 24px" },
+  featureCard: { background: "#faf9ff", border: "1px solid #e6f4f1", borderRadius: "16px", padding: "28px 24px" },
   featureIcon: { fontSize: "32px", display: "block", marginBottom: "16px" },
   featureTitle: { fontSize: "17px", fontWeight: 800, color: "#111827", margin: "0 0 8px" },
   featureDesc: { fontSize: "15px", color: "#6b7280", lineHeight: 1.65, margin: 0 },
@@ -342,9 +342,9 @@ const S = {
     flexWrap: "wrap",
     gap: "10px",
   },  
-  listingPrice: { fontSize: "22px", fontWeight: 900, color: "#7c3aed" },
+  listingPrice: { fontSize: "22px", fontWeight: 900, color: "#0f766e" },
   listingPriceSub: { fontSize: "13px", color: "#9ca3af", fontWeight: 400 },
-  listingBtn: { padding: "8px 18px", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", border: "none", borderRadius: "10px", fontWeight: 700, cursor: "pointer", fontSize: "14px" },
+  listingBtn: { padding: "8px 18px", background: "#0f766e", color: "white", border: "none", borderRadius: "10px", fontWeight: 700, cursor: "pointer", fontSize: "14px" },
 
   /* Steps */
   stepsGrid: {
@@ -352,22 +352,22 @@ const S = {
     gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
     gap: "24px",
   },  
-  stepCard: { position: "relative", padding: "28px 20px 20px", background: "#faf9ff", border: "1px solid #ede9fe", borderRadius: "16px" },
-  stepNum: { fontSize: "36px", fontWeight: 900, color: "#ede9fe", marginBottom: "12px", lineHeight: 1 },
+  stepCard: { position: "relative", padding: "28px 20px 20px", background: "#faf9ff", border: "1px solid #e6f4f1", borderRadius: "16px" },
+  stepNum: { fontSize: "36px", fontWeight: 900, color: "#e6f4f1", marginBottom: "12px", lineHeight: 1 },
   stepConnector: { display: "none" },
   stepTitle: { fontSize: "16px", fontWeight: 800, color: "#111827", margin: "0 0 8px" },
   stepDesc: { fontSize: "14px", color: "#6b7280", lineHeight: 1.6, margin: 0 },
 
   /* CTA */
-  ctaBanner: { background: "linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%)", padding: "80px 24px" },
+  ctaBanner: { background: "#0f766e", padding: "80px 24px" },
   ctaInner: { maxWidth: "680px", margin: "0 auto", textAlign: "center" },
   ctaTitle: { fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, color: "white", margin: "0 0 16px", letterSpacing: "-0.5px" },
   ctaSub: { fontSize: "18px", color: "rgba(255,255,255,0.8)", margin: "0 0 36px" },
-  ctaPrimaryBtn: { padding: "14px 28px", background: "white", color: "#7c3aed", border: "none", borderRadius: "12px", fontWeight: 800, fontSize: "16px", cursor: "pointer" },
+  ctaPrimaryBtn: { padding: "14px 28px", background: "white", color: "#0f766e", border: "none", borderRadius: "12px", fontWeight: 800, fontSize: "16px", cursor: "pointer" },
   ctaOutlineBtn: { padding: "14px 28px", background: "transparent", color: "white", border: "2px solid rgba(255,255,255,0.5)", borderRadius: "12px", fontWeight: 700, fontSize: "16px", cursor: "pointer" },
 
   /* Footer */
   footer: { background: "#111827", padding: "32px 24px", textAlign: "center" },
-  footerLogo: { fontSize: "18px", fontWeight: 800, color: "#7c3aed", display: "block", marginBottom: "8px" },
+  footerLogo: { fontSize: "18px", fontWeight: 800, color: "#0f766e", display: "block", marginBottom: "8px" },
   footerText: { color: "#6b7280", fontSize: "14px", margin: 0 },
 };

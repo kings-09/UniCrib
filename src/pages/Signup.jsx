@@ -94,7 +94,7 @@ export default function Signup() {
 
   /* ─── final submit ─── */
   const handleSubmit = async () => {
-    // ✅ FIX 1: Prevent double-fire from StrictMode or button double-click
+
     if (submitting.current) return;
 
     const err = validate();
@@ -113,11 +113,6 @@ export default function Signup() {
       if (signupError) {
         const msg = signupError.message?.toLowerCase() ?? "";
 
-        // Supabase returns 422 "Unprocessable Content" for several reasons.
-        // We must check the message to distinguish them:
-        //   - Duplicate email  → "already registered" / "user already exists"
-        //   - Signups disabled → "signups not allowed" / "email signups are disabled"
-        //   - Bad email format → "unable to validate email address"
         const isDuplicate =
           msg.includes("already registered") ||
           msg.includes("already exists") ||
@@ -134,7 +129,6 @@ export default function Signup() {
         } else if (isDisabled) {
           setError("New signups are temporarily disabled. Please contact support.");
         } else {
-          // Show the raw Supabase message for everything else (bad password, invalid email, etc.)
           setError(signupError.message);
         }
 
@@ -143,9 +137,6 @@ export default function Signup() {
         return;
       }
 
-      // ✅ FIX 3: Supabase can return a user with an identity array length of 0
-      // when email confirmations are ON and the email was already registered
-      // (unconfirmed). In that case data.user exists but identities is empty.
       const userId = data?.user?.id;
 
       if (!userId) {
@@ -156,8 +147,6 @@ export default function Signup() {
       }
 
       if (data.user.identities && data.user.identities.length === 0) {
-        // This is a "silent duplicate" – Supabase didn't error but the user
-        // already exists (unconfirmed). Treat it the same as a duplicate.
         setError("An account with this email already exists. Try logging in instead.");
         setLoading(false);
         submitting.current = false;
@@ -498,21 +487,21 @@ function Toggle({ label, value, onChange }) {
     <button type="button" onClick={() => onChange(v => !v)}
       style={{ ...S.toggleBtn, ...(value ? S.toggleBtnOn : {}) }}>
       <div style={{ ...S.toggleThumb, ...(value ? S.toggleThumbOn : {}) }} />
-      <span style={{ fontSize: "13px", fontWeight: 600, color: value ? "#7c3aed" : "#6b7280" }}>{label}</span>
+      <span style={{ fontSize: "13px", fontWeight: 600, color: value ? "#0f766e" : "#6b7280" }}>{label}</span>
     </button>
   );
 }
 
 /* ── styles ── */
 const S = {
-  page: { display: "flex", minHeight: "100vh", fontFamily: "'Segoe UI', sans-serif", flexWrap: "wrap" },
+  page: { display: "flex", minHeight: "100vh", fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif", flexWrap: "wrap" },
 
   /* left */
   leftPanel: {
     width: "400px",
     maxWidth: "400px",
     minWidth: "300px",
-    background: "linear-gradient(160deg,#3b0764 0%,#4f46e5 100%)",
+    background: "#134e4a",
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
@@ -561,12 +550,12 @@ const S = {
     minWidth: "100px",
   },
   progressCircle: { width: "30px", height: "30px", borderRadius: "50%", background: "#e5e7eb", color: "#9ca3af", fontSize: "13px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  progressActive: { background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white" },
-  progressDone: { background: "#7c3aed", color: "white" },
+  progressActive: { background: "#0f766e", color: "white" },
+  progressDone: { background: "#0f766e", color: "white" },
   progressLabel: { fontSize: "12px", color: "#9ca3af", fontWeight: 600, whiteSpace: "nowrap" },
-  progressLabelActive: { color: "#7c3aed" },
+  progressLabelActive: { color: "#0f766e" },
   progressLine: { flex: 1, height: "2px", background: "#e5e7eb", margin: "0 4px" },
-  progressLineDone: { background: "#7c3aed" },
+  progressLineDone: { background: "#0f766e" },
 
   /* form header */
   formHeader: { marginBottom: "28px" },
@@ -596,7 +585,7 @@ const S = {
   /* role toggle */
   roleRow: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" },
   roleBtn: { padding: "14px", borderRadius: "12px", border: "2px solid #e5e7eb", background: "white", cursor: "pointer", fontSize: "15px", fontWeight: 700, color: "#6b7280", transition: "all 0.15s" },
-  roleBtnActive: { border: "2px solid #7c3aed", color: "#7c3aed", background: "#faf5ff" },
+  roleBtnActive: { border: "2px solid #0f766e", color: "#0f766e", background: "#f4faf8" },
 
   /* lifestyle prefs */
   prefHeading: { fontSize: "14px", fontWeight: 800, color: "#374151", margin: "4px 0 0" },
@@ -609,9 +598,9 @@ const S = {
     flexWrap: "wrap",
   },
   toggleBtn: { display: "flex", alignItems: "center", gap: "10px", padding: "10px 16px", borderRadius: "10px", border: "1.5px solid #e5e7eb", background: "white", cursor: "pointer" },
-  toggleBtnOn: { border: "1.5px solid #ede9fe", background: "#faf5ff" },
+  toggleBtnOn: { border: "1.5px solid #e6f4f1", background: "#f4faf8" },
   toggleThumb: { width: "32px", height: "18px", borderRadius: "9px", background: "#d1d5db", position: "relative", transition: "background 0.2s", flexShrink: 0 },
-  toggleThumbOn: { background: "#7c3aed" },
+  toggleThumbOn: { background: "#0f766e" },
 
   /* error */
   errorBox: { background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "10px", padding: "12px 16px", color: "#dc2626", fontSize: "14px", marginBottom: "16px" },
@@ -624,9 +613,9 @@ const S = {
     flexWrap: "wrap",
   },
   backBtn: { padding: "13px 20px", borderRadius: "12px", border: "1.5px solid #e5e7eb", background: "white", color: "#374151", fontWeight: 700, fontSize: "15px", cursor: "pointer" },
-  nextBtn: { flex: 1, padding: "13px", borderRadius: "12px", border: "none", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", fontWeight: 800, fontSize: "15px", cursor: "pointer" },
+  nextBtn: { flex: 1, padding: "13px", borderRadius: "12px", border: "none", background: "#0f766e", color: "white", fontWeight: 800, fontSize: "15px", cursor: "pointer" },
   nextBtnLoading: { opacity: 0.6, cursor: "not-allowed" },
 
   loginPrompt: { textAlign: "center", fontSize: "14px", color: "#6b7280" },
-  loginLink: { color: "#7c3aed", fontWeight: 700, textDecoration: "none" },
+  loginLink: { color: "#0f766e", fontWeight: 700, textDecoration: "none" },
 };

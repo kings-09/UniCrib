@@ -2,8 +2,8 @@
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background-color: #f8f7ff;
+  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  background-color: #f7f9f8;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }

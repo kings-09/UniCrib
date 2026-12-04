@@ -152,7 +152,7 @@ function LandlordDashboard({ user }) {
             z-index: 300;
             transform: translateX(-100%);
             transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
-            box-shadow: 4px 0 24px rgba(124,58,237,0.18);
+            box-shadow: 4px 0 24px rgba(15,118,110,0.18);
           }
           .ll-sidebar.open {
             transform: translateX(0);
@@ -178,7 +178,7 @@ function LandlordDashboard({ user }) {
             display: flex;
             align-items: center;
             gap: 12px;
-            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            background: #0f766e;
             padding: 14px 16px;
             position: sticky;
             top: 0;
@@ -246,8 +246,8 @@ function LandlordDashboard({ user }) {
               style={{
                 ...S.navItem,
                 marginTop: "8px",
-                border: "2px solid #7c3aed",
-                color: "#7c3aed",
+                border: "2px solid #0f766e",
+                color: "#0f766e",
                 borderRadius: "10px",
                 fontWeight: 700,
               }}
@@ -287,7 +287,7 @@ function LandlordDashboard({ user }) {
 
           <div style={S.tabContent}>
             <div style={S.statsGrid}>
-              <StatCard icon="🏠" label="Total Properties"  value={properties.length}                                    color="#ede9fe" />
+              <StatCard icon="🏠" label="Total Properties"  value={properties.length}                                    color="#e6f4f1" />
               <StatCard icon="🔴" label="Full Properties"   value={properties.filter(p => p.is_full).length}            color="#fee2e2" />
               <StatCard icon="📋" label="Pending Requests"  value={requests.filter(r => r.status === "pending").length} color="#fef3c7" />
               <StatCard icon="✅" label="Approved"          value={properties.filter(p => p.is_approved).length}        color="#dcfce7" />
@@ -322,7 +322,7 @@ function LandlordDashboard({ user }) {
                       ) : (
                         <div style={{ padding: "12px" }}>
                           <h4 style={{ margin: "0 0 4px" }}>{property.title}</h4>
-                          <p style={{ color: "#7c3aed", fontWeight: 700, margin: "0 0 4px" }}>${property.price}/mo</p>
+                          <p style={{ color: "#0f766e", fontWeight: 700, margin: "0 0 4px" }}>${property.price}/mo</p>
                           <p style={{ fontSize: "13px", color: property.is_approved ? "#16a34a" : "#f59e0b", margin: 0 }}>
                             {property.is_approved ? "✅ Approved" : "⏳ Pending Approval"}
                           </p>
@@ -353,7 +353,7 @@ function LandlordDashboard({ user }) {
                       <p style={S.requestProp}>
                         {req.properties?.title}
                         {req.property_rooms?.room_number && (
-                          <span style={{ color: "#7c3aed", fontWeight: 700 }}> · {req.property_rooms.room_number}</span>
+                          <span style={{ color: "#0f766e", fontWeight: 700 }}> · {req.property_rooms.room_number}</span>
                         )}
                       </p>
                       <span style={req.status === "approved" ? S.badgeGreen : req.status === "rejected" ? S.badgeRed : S.badgeYellow}>
@@ -421,8 +421,8 @@ export function ContactHelp() {
         style={{
           position: "fixed", bottom: "24px", right: "24px", zIndex: 1000,
           width: "52px", height: "52px", borderRadius: "50%",
-          background: "linear-gradient(135deg,#7c3aed,#4f46e5)",
-          border: "none", cursor: "pointer", boxShadow: "0 4px 20px rgba(124,58,237,0.4)",
+          background: "#0f766e",
+          border: "none", cursor: "pointer", boxShadow: "0 4px 20px rgba(15,118,110,0.4)",
           fontSize: "22px", display: "flex", alignItems: "center", justifyContent: "center",
           transition: "transform 0.2s",
         }}
@@ -467,17 +467,17 @@ export function ContactHelp() {
             </div>
 
             <div style={{
-              background: "#f5f3ff", borderRadius: "12px", padding: "14px 16px",
+              background: "#f4faf8", borderRadius: "12px", padding: "14px 16px",
               display: "flex", flexDirection: "column", gap: "8px",
             }}>
-              <p style={{ margin: 0, fontSize: "12px", fontWeight: 800, color: "#7c3aed", letterSpacing: "0.06em" }}>
+              <p style={{ margin: 0, fontSize: "12px", fontWeight: 800, color: "#0f766e", letterSpacing: "0.06em" }}>
                 REACH US DIRECTLY
               </p>
               <a href="tel:+263786206633"
                 style={{ display: "flex", alignItems: "center", gap: "8px", color: "#111827", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
                 📞 +263 78 620 6633
               </a>
-              <a href="mailto:kinglevchanda@gmail.com" style={{ display: "flex", alignItems: "center", gap: "8px", color: "#7c3aed", textDecoration: "none", fontSize: "14px", fontWeight: 600, wordBreak: "break-all" }}>
+              <a href="mailto:kinglevchanda@gmail.com" style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0f766e", textDecoration: "none", fontSize: "14px", fontWeight: 600, wordBreak: "break-all" }}>
                 ✉️ kinglevchanda@gmail.com
               </a>
             </div>
@@ -516,7 +516,7 @@ export function ContactHelp() {
                   style={{
                     padding: "12px", borderRadius: "12px", border: "none",
                     background: message.trim()
-                      ? "linear-gradient(135deg,#7c3aed,#4f46e5)"
+                      ? "#0f766e"
                       : "#e5e7eb",
                     color: message.trim() ? "white" : "#9ca3af",
                     fontWeight: 800, fontSize: "15px", cursor: message.trim() ? "pointer" : "not-allowed",

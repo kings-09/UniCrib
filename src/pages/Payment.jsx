@@ -192,7 +192,7 @@ export default function Payment() {
       <div style={S.page}>
         <div style={S.centred}>
           <div style={S.spinner} />
-          <p style={{ color: "#7c3aed", fontWeight: 600 }}>Loading payment details…</p>
+          <p style={{ color: "#0f766e", fontWeight: 600 }}>Loading payment details…</p>
         </div>
       </div>
     );
@@ -274,7 +274,7 @@ export default function Payment() {
             <div style={{
               ...S.timerFill,
               width: `${Math.min((pollCount / 24) * 100, 100)}%`,
-              background: pollCount > 18 ? "#ef4444" : "#7c3aed",
+              background: pollCount > 18 ? "#ef4444" : "#0f766e",
             }} />
           </div>
           <p style={S.timerHint}>
@@ -320,7 +320,7 @@ export default function Payment() {
           </div>
           <div style={{ ...S.summaryRow, borderTop: "1px solid #e5e7eb", paddingTop: "10px", marginTop: "4px" }}>
             <span style={{ ...S.summaryLabel, fontWeight: 800, color: "#111827" }}>Deposit (20%)</span>
-            <span style={{ ...S.summaryValue, fontSize: "20px", fontWeight: 900, color: "#7c3aed" }}>
+            <span style={{ ...S.summaryValue, fontSize: "20px", fontWeight: 900, color: "#0f766e" }}>
               ${depositAmount}
             </span>
           </div>
@@ -417,9 +417,9 @@ function Row({ label, value }) {
 const S = {
   page: {
     minHeight: "100vh",
-    background: "linear-gradient(160deg,#f5f3ff 0%,#ede9fe 100%)",
+    background: "#f4faf8",
     display: "flex", alignItems: "center", justifyContent: "center",
-    fontFamily: "'Segoe UI', sans-serif", padding: "24px",
+    fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif", padding: "24px",
     boxSizing: "border-box",
   },
   centred: {
@@ -428,12 +428,12 @@ const S = {
   },
   spinner: {
     width: "36px", height: "36px",
-    border: "4px solid #ede9fe", borderTop: "4px solid #7c3aed",
+    border: "4px solid #e6f4f1", borderTop: "4px solid #0f766e",
     borderRadius: "50%", animation: "spin 0.8s linear infinite",
   },
   card: {
     background: "white", borderRadius: "24px",
-    boxShadow: "0 8px 40px rgba(124,58,237,0.12)",
+    boxShadow: "0 8px 40px rgba(15,118,110,0.12)",
     padding: "clamp(20px,5vw,36px)",
     maxWidth: "440px", width: "100%",
     display: "flex", flexDirection: "column", gap: "16px",
@@ -444,7 +444,7 @@ const S = {
   },
   backBtn: {
     background: "none", border: "none",
-    color: "#7c3aed", fontWeight: 700, fontSize: "14px",
+    color: "#0f766e", fontWeight: 700, fontSize: "14px",
     cursor: "pointer", padding: "4px 0",
   },
   logo: { fontSize: "16px", fontWeight: 900, color: "#1a1a2e" },
@@ -458,8 +458,8 @@ const S = {
   },
 
   summaryBox: {
-    background: "#faf5ff",
-    border: "1px solid #ede9fe",
+    background: "#f4faf8",
+    border: "1px solid #e6f4f1",
     borderRadius: "14px",
     padding: "16px",
     display: "flex", flexDirection: "column", gap: "8px",
@@ -538,11 +538,11 @@ const S = {
     padding: "14px",
     borderRadius: "12px",
     border: "none",
-    background: "linear-gradient(135deg,#7c3aed,#4f46e5)",
+    background: "#0f766e",
     color: "white",
     fontWeight: 800, fontSize: "15px",
     cursor: "pointer",
-    boxShadow: "0 4px 14px rgba(124,58,237,0.3)",
+    boxShadow: "0 4px 14px rgba(15,118,110,0.3)",
   },
   disabledBtn: {
     opacity: 0.55, cursor: "not-allowed",
@@ -588,11 +588,11 @@ const S = {
   pollDot: {
     width: "10px", height: "10px",
     borderRadius: "50%",
-    background: "#7c3aed",
+    background: "#0f766e",
     animation: "pulse 1s ease-in-out infinite",
   },
   pollText: {
-    fontSize: "13px", color: "#7c3aed", fontWeight: 600,
+    fontSize: "13px", color: "#0f766e", fontWeight: 600,
   },
   timerBar: {
     height: "6px", background: "#f3f4f6",

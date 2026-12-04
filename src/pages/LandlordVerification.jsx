@@ -67,7 +67,7 @@ export default function LandlordVerification({ onVerified }) {
   };
 
   if (loading) return (
-    <div style={V.centered}><div style={V.spinner} /><p style={{ color: "#7c3aed", fontWeight: 600 }}>Loading…</p></div>
+    <div style={V.centered}><div style={V.spinner} /><p style={{ color: "#0f766e", fontWeight: 600 }}>Loading…</p></div>
   );
 
   if (status === "verified") return (
@@ -119,7 +119,7 @@ export default function LandlordVerification({ onVerified }) {
               <div style={{ ...V.progressCircle, ...(step > n ? V.progressDone : step === n ? V.progressActive : {}) }}>
                 {step > n ? "✓" : n}
               </div>
-              <span className="verify-progress-label" style={{ ...V.progressLabel, ...(step === n ? { color: "#7c3aed" } : {}) }}>{label}</span>
+              <span className="verify-progress-label" style={{ ...V.progressLabel, ...(step === n ? { color: "#0f766e" } : {}) }}>{label}</span>
               {i < 3 && <div style={{ ...V.progressLine, ...(step > n ? V.progressLineDone : {}) }} />}
             </div>
           );
@@ -580,31 +580,31 @@ function InfoRow({ label, value }) {
 const V = {
   page:       { padding: "clamp(16px, 4vw, 28px) clamp(16px, 4vw, 32px)", display: "flex", flexDirection: "column", gap: "20px", maxWidth: "680px", margin: "0 auto", width: "100%" },
   centered:   { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "300px", gap: "16px" },
-  spinner:    { width: "32px", height: "32px", border: "3px solid #ede9fe", borderTop: "3px solid #7c3aed", borderRadius: "50%", animation: "spin 0.8s linear infinite" },
+  spinner:    { width: "32px", height: "32px", border: "3px solid #e6f4f1", borderTop: "3px solid #0f766e", borderRadius: "50%", animation: "spin 0.8s linear infinite" },
   progressRow: { display: "flex", alignItems: "center" },
   progressItem: { display: "flex", alignItems: "center", gap: "6px", flex: 1, minWidth: 0 },
   progressCircle: { width: "28px", height: "28px", borderRadius: "50%", background: "#e5e7eb", color: "#9ca3af", fontSize: "12px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  progressActive: { background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white" },
-  progressDone:   { background: "#7c3aed", color: "white" },
+  progressActive: { background: "#0f766e", color: "white" },
+  progressDone:   { background: "#0f766e", color: "white" },
   progressLabel:  { fontSize: "11px", color: "#9ca3af", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
   progressLine:   { flex: 1, height: "2px", background: "#e5e7eb", margin: "0 4px", minWidth: "8px" },
-  progressLineDone: { background: "#7c3aed" },
+  progressLineDone: { background: "#0f766e" },
   card:         { background: "white", borderRadius: "16px", border: "1px solid #e5e7eb", padding: "clamp(20px, 4vw, 32px)", boxShadow: "0 4px 20px rgba(0,0,0,0.06)" },
   cardTitle:    { fontSize: "clamp(16px, 3vw, 20px)", fontWeight: 900, color: "#111827", margin: "0 0 8px" },
   cardSub:      { fontSize: "14px", color: "#6b7280", lineHeight: 1.6, margin: "0 0 20px" },
   introIcon:    { fontSize: "44px", marginBottom: "12px" },
   requirementList: { display: "flex", flexDirection: "column", gap: "12px", marginBottom: "20px" },
-  requirement:  { display: "flex", alignItems: "flex-start", gap: "12px", padding: "14px", background: "#f8f7ff", borderRadius: "12px", border: "1px solid #ede9fe" },
+  requirement:  { display: "flex", alignItems: "flex-start", gap: "12px", padding: "14px", background: "#f7f9f8", borderRadius: "12px", border: "1px solid #e6f4f1" },
   reqIcon:      { fontSize: "24px", flexShrink: 0 },
   reqTitle:     { margin: "0 0 4px", fontWeight: 700, fontSize: "14px", color: "#111827" },
   reqSub:       { margin: 0, fontSize: "12px", color: "#6b7280" },
   warningBox:   { display: "flex", alignItems: "flex-start", gap: "10px", background: "#fffbeb", border: "1px solid #fde68a", borderRadius: "12px", padding: "12px 14px", marginBottom: "20px" },
-  primaryBtn:   { width: "100%", padding: "13px", borderRadius: "12px", border: "none", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", fontWeight: 800, fontSize: "15px", cursor: "pointer" },
+  primaryBtn:   { width: "100%", padding: "13px", borderRadius: "12px", border: "none", background: "#0f766e", color: "white", fontWeight: 800, fontSize: "15px", cursor: "pointer" },
   disabledBtn:  { background: "#d1d5db", cursor: "not-allowed" },
   backBtn:      { padding: "12px 18px", borderRadius: "12px", border: "1.5px solid #e5e7eb", background: "white", color: "#374151", fontWeight: 700, fontSize: "14px", cursor: "pointer" },
   btnRow:       { display: "flex", gap: "10px", marginTop: "20px" },
   errorBox:     { background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "10px", padding: "12px 14px", color: "#dc2626", fontSize: "13px", margin: "12px 0" },
-  retryBtn:     { padding: "11px 22px", borderRadius: "12px", border: "none", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", fontWeight: 700, fontSize: "14px", cursor: "pointer", marginTop: "16px" },
+  retryBtn:     { padding: "11px 22px", borderRadius: "12px", border: "none", background: "#0f766e", color: "white", fontWeight: 700, fontSize: "14px", cursor: "pointer", marginTop: "16px" },
   successCard:  { background: "white", borderRadius: "16px", border: "1px solid #bbf7d0", padding: "clamp(28px, 6vw, 48px) clamp(20px, 4vw, 32px)", textAlign: "center" },
   successBadge: { fontSize: "52px", marginBottom: "14px" },
   successTitle: { fontSize: "clamp(18px, 4vw, 24px)", fontWeight: 900, color: "#111827", margin: "0 0 10px" },
@@ -624,8 +624,8 @@ const V = {
 
 const C = {
   wrap:       { display: "flex", flexDirection: "column", gap: "16px" },
-  tipsCard:   { background: "#f8f7ff", border: "1px solid #ede9fe", borderRadius: "12px", padding: "14px" },
-  tipsTitle:  { fontSize: "12px", fontWeight: 800, color: "#7c3aed", margin: "0 0 8px" },
+  tipsCard:   { background: "#f7f9f8", border: "1px solid #e6f4f1", borderRadius: "12px", padding: "14px" },
+  tipsTitle:  { fontSize: "12px", fontWeight: 800, color: "#0f766e", margin: "0 0 8px" },
   tip:        { display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "4px" },
   tipDot:     { color: "#16a34a", fontWeight: 700, fontSize: "12px", flexShrink: 0, marginTop: "1px" },
   promptWrap: { background: "#f9fafb", borderRadius: "14px", border: "2px dashed #e5e7eb", padding: "clamp(24px, 5vw, 40px) 20px", textAlign: "center" },
@@ -633,7 +633,7 @@ const C = {
   promptTitle:{ fontSize: "16px", fontWeight: 800, color: "#111827", margin: "0 0 6px" },
   promptSub:  { fontSize: "13px", color: "#9ca3af", margin: "0 0 18px" },
   errorBox:   { background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "10px", padding: "10px 12px", color: "#dc2626", fontSize: "13px", margin: "0 0 14px" },
-  openCameraBtn: { padding: "12px 26px", borderRadius: "12px", border: "none", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", fontWeight: 700, fontSize: "15px", cursor: "pointer" },
+  openCameraBtn: { padding: "12px 26px", borderRadius: "12px", border: "none", background: "#0f766e", color: "white", fontWeight: 700, fontSize: "15px", cursor: "pointer" },
   /* ── Camera wrapper: use min-height instead of aspect-ratio for browser compat ── */
   cameraWrap: { position: "relative", borderRadius: "14px", overflow: "hidden", background: "#000", minHeight: "240px", display: "flex", alignItems: "center", justifyContent: "center" },
   video:      { width: "100%", height: "100%", minHeight: "240px", objectFit: "cover", display: "block" },
@@ -656,13 +656,13 @@ const VR = {
   wrap:        { display: "flex", flexDirection: "column" },
   tabs:        { display: "flex", borderBottom: "1px solid #e5e7eb", overflowX: "auto" },
   tab:         { padding: "11px 16px", border: "none", background: "transparent", cursor: "pointer", fontSize: "13px", color: "#6b7280", fontWeight: 600, borderBottom: "2px solid transparent", whiteSpace: "nowrap" },
-  tabActive:   { color: "#7c3aed", borderBottom: "2px solid #7c3aed" },
+  tabActive:   { color: "#0f766e", borderBottom: "2px solid #0f766e" },
   tabCount:    { background: "#f3f4f6", color: "#6b7280", borderRadius: "20px", padding: "1px 7px", fontSize: "11px", marginLeft: "5px" },
   layout:      { display: "flex", alignItems: "flex-start", minHeight: "400px" },
   list:        { width: "260px", minWidth: "220px", borderRight: "1px solid #e5e7eb", padding: "14px" },
   listItem:    { display: "flex", alignItems: "center", gap: "10px", padding: "10px", borderRadius: "10px", cursor: "pointer", marginBottom: "6px", border: "1px solid transparent" },
-  listItemActive: { background: "#faf5ff", border: "1px solid #ede9fe" },
-  listAvatar:  { width: "38px", height: "38px", borderRadius: "50%", background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "15px", flexShrink: 0 },
+  listItemActive: { background: "#f4faf8", border: "1px solid #e6f4f1" },
+  listAvatar:  { width: "38px", height: "38px", borderRadius: "50%", background: "#0f766e", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "15px", flexShrink: 0 },
   listName:    { margin: "0 0 2px", fontWeight: 700, fontSize: "13px", color: "#111827" },
   listSub:     { margin: 0, fontSize: "11px", color: "#9ca3af" },
   badgeGreen:  { background: "#dcfce7", color: "#16a34a", padding: "2px 7px", borderRadius: "20px", fontSize: "10px", fontWeight: 700, whiteSpace: "nowrap" },
@@ -700,7 +700,7 @@ const VR = {
   noteArea:    { width: "100%", minHeight: "70px", borderRadius: "9px", border: "1.5px solid #e5e7eb", padding: "9px", fontSize: "13px", boxSizing: "border-box", resize: "vertical", fontFamily: "inherit" },
   actionBtns:  { display: "flex", gap: "8px" },
   rejectBtn:   { flex: 1, padding: "11px", borderRadius: "10px", border: "none", background: "#fee2e2", color: "#dc2626", fontWeight: 800, fontSize: "13px", cursor: "pointer" },
-  approveBtn:  { flex: 2, padding: "11px", borderRadius: "10px", border: "none", background: "linear-gradient(135deg,#16a34a,#15803d)", color: "white", fontWeight: 800, fontSize: "13px", cursor: "pointer" },
+  approveBtn:  { flex: 2, padding: "11px", borderRadius: "10px", border: "none", background: "#15803d", color: "white", fontWeight: 800, fontSize: "13px", cursor: "pointer" },
   alreadyVerified: { background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "10px", padding: "14px", color: "#16a34a", fontWeight: 700, textAlign: "center", fontSize: "14px" },
   alreadyRejected: { background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "10px", padding: "14px", color: "#dc2626", fontSize: "13px" },
   empty:       { textAlign: "center", padding: "32px 16px" },

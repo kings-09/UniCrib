@@ -61,7 +61,7 @@ export default function Dashboard() {
     return (
       <div style={loadingWrap}>
         <div style={spinner} />
-        <p style={{ color: "#7c3aed", fontWeight: 600 }}>Loading dashboard...</p>
+        <p style={{ color: "#0f766e", fontWeight: 600 }}>Loading dashboard...</p>
       </div>
     );
   }
@@ -105,7 +105,7 @@ function PendingApprovalScreen({ onLogout }) {
   return (
     <div style={pendingPage}>
       <div style={pendingCard}>
-        <div style={pendingLogo}>🏠 <span style={{ color: "#7c3aed" }}>UniCrib</span></div>
+        <div style={pendingLogo}>🏠 <span style={{ color: "#0f766e" }}>UniCrib</span></div>
 
         <div style={clockWrap}>
           <span style={{ fontSize: "40px" }}>🕐</span>
@@ -156,23 +156,23 @@ function Step({ done, wait, lock, label }) {
 const loadingWrap = {
   display: "flex", flexDirection: "column", alignItems: "center",
   justifyContent: "center", height: "100vh", gap: "16px",
-  fontFamily: "'Segoe UI', sans-serif",
+  fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif",
 };
 const spinner = {
   width: "36px", height: "36px",
-  border: "4px solid #ede9fe", borderTop: "4px solid #7c3aed",
+  border: "4px solid #e6f4f1", borderTop: "4px solid #0f766e",
   borderRadius: "50%", animation: "spin 0.8s linear infinite",
 };
 const pendingPage = {
   minHeight: "100vh",
-  background: "linear-gradient(160deg,#f5f3ff 0%,#ede9fe 100%)",
+  background: "#f4faf8",
   display: "flex", alignItems: "center", justifyContent: "center",
-  fontFamily: "'Segoe UI', sans-serif", padding: "24px",
+  fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif", padding: "24px",
   boxSizing: "border-box",
 };
 const pendingCard = {
   background: "white", borderRadius: "24px",
-  boxShadow: "0 8px 40px rgba(124,58,237,0.12)",
+  boxShadow: "0 8px 40px rgba(15,118,110,0.12)",
   padding: "clamp(24px,5vw,48px)",
   maxWidth: "480px", width: "100%",
   display: "flex", flexDirection: "column", alignItems: "center",
@@ -181,7 +181,7 @@ const pendingCard = {
 const pendingLogo  = { fontSize: "22px", fontWeight: 900, color: "#111827" };
 const clockWrap    = {
   width: "80px", height: "80px", borderRadius: "50%",
-  background: "linear-gradient(135deg,#ede9fe,#ddd6fe)",
+  background: "#e6f4f1",
   display: "flex", alignItems: "center", justifyContent: "center",
 };
 const pendingTitle = { margin: 0, fontSize: "clamp(20px,4vw,26px)", fontWeight: 900, color: "#111827" };

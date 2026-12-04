@@ -200,7 +200,7 @@ const S = {
   page: {
     display: "flex",
     minHeight: "100vh",
-    fontFamily: "'Segoe UI', sans-serif",
+    fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif",
     flexWrap: "wrap",
   },
 
@@ -209,7 +209,7 @@ const S = {
     width: "100%",
     maxWidth: "420px",
     minWidth: "300px",
-    background: "linear-gradient(160deg,#3b0764 0%,#4f46e5 100%)",
+    background: "#134e4a",
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
@@ -344,7 +344,7 @@ const S = {
   },
 
   inlineLink: {
-    color: "#7c3aed",
+    color: "#0f766e",
     fontWeight: 700,
     textDecoration: "none",
   },
@@ -401,7 +401,7 @@ const S = {
   forgotBtn: {
     background: "none",
     border: "none",
-    color: "#7c3aed",
+    color: "#0f766e",
     fontSize: "13px",
     fontWeight: 600,
     cursor: "pointer",
@@ -443,7 +443,7 @@ const S = {
     padding: "14px",
     borderRadius: "12px",
     border: "none",
-    background: "linear-gradient(135deg,#7c3aed,#4f46e5)",
+    background: "#0f766e",
     color: "white",
     fontWeight: 800,
     fontSize: "16px",

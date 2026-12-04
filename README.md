@@ -22,9 +22,31 @@ Finding student accommodation in Harare can be stressful and risky due to untrus
 
 ---
 
+## 👥 Roles
+
+| role_id | Role     | Capabilities                                |
+|---------|----------|---------------------------------------------|
+| 1       | Student  | Browse listings, book, pay                  |
+| 2       | Landlord | Get verified, add and manage properties     |
+| 3       | Admin    | Verify landlords, manage users and listings |
+
+## 🔐 Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```
+REACT_APP_SUPABASE_URL=your-supabase-url
+REACT_APP_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+> Frontend route guards are only a UX convenience. Access control is enforced
+> by Supabase Row Level Security policies, which must be enabled on every table.
+
 ## 🛠️ Built With
 
-- React
+- React (Create React App)
+- Supabase (auth, database, storage)
+- Leaflet / Google Maps
 - JavaScript
 - CSS
 - Deployed with Netlify

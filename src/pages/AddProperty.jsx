@@ -606,7 +606,7 @@ export default function AddProperty() {
                     "Rates bill or utility bill in your name",
                     "Agreement of sale",
                   ].map(opt => (
-                    <div key={opt} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px", borderRadius: "8px", background: "#ede9fe", fontSize: "13px", color: "#4c1d95" }}>
+                    <div key={opt} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px", borderRadius: "8px", background: "#e6f4f1", fontSize: "13px", color: "#4c1d95" }}>
                       <span style={{ fontWeight: 700 }}>✓</span> {opt}
                     </div>
                   ))}
@@ -717,15 +717,15 @@ function Field({ label, children }) {
 }
 
 /* ── Styles ── */
-const PURPLE  = "#6c2bd9";
-const PURPLE2 = "#4f46e5";
+const PURPLE  = "#0f766e";
+const PURPLE2 = "#115e59";
 const DARK    = "#1a1a2e";
 
 const S = {
   page: {
     minHeight: "100vh",
     background: "#f4f3fb",
-    fontFamily: "'Segoe UI', sans-serif",
+    fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif",
     display: "flex",
     flexDirection: "column",
   },
@@ -755,7 +755,7 @@ const S = {
   topBarLogo: { fontSize: "18px", fontWeight: 900, color: DARK },
   topBarRight: { minWidth: "80px", display: "flex", justifyContent: "flex-end" },
   stepCounter: {
-    background: "#ede9fe", color: PURPLE,
+    background: "#e6f4f1", color: PURPLE,
     padding: "4px 12px", borderRadius: "20px",
     fontSize: "12px", fontWeight: 800,
   },
@@ -766,7 +766,7 @@ const S = {
   },
   progressFill: {
     height: "100%",
-    background: `linear-gradient(90deg, ${PURPLE}, ${PURPLE2})`,
+    background: `${PURPLE}`,
     transition: "width 0.4s ease",
   },
 
@@ -824,7 +824,7 @@ const S = {
     border: "2px solid #e5e7eb",
   },
   stepDotActive: {
-    background: `linear-gradient(135deg, ${PURPLE}, ${PURPLE2})`,
+    background: `${PURPLE}`,
     color: "white",
     border: `2px solid ${PURPLE}`,
     boxShadow: `0 0 0 3px rgba(108,43,217,0.15)`,
@@ -841,7 +841,7 @@ const S = {
   },
   stepHint: {
     margin: 0,
-    fontSize: "11px", color: "#c4b5fd",
+    fontSize: "11px", color: "#8cc5bb",
   },
   stepConnector: {
     position: "absolute",
@@ -851,8 +851,8 @@ const S = {
   },
   tipBox: {
     marginTop: "8px",
-    background: "#faf5ff",
-    border: "1px solid #ede9fe",
+    background: "#f4faf8",
+    border: "1px solid #e6f4f1",
     borderRadius: "12px",
     padding: "14px",
   },
@@ -898,7 +898,7 @@ const S = {
     fontSize: "13px", color: "#9ca3af",
   },
   stepPill: {
-    background: "#ede9fe",
+    background: "#e6f4f1",
     color: PURPLE,
     padding: "5px 14px", borderRadius: "20px",
     fontSize: "12px", fontWeight: 800,
@@ -961,7 +961,7 @@ const S = {
   },
   typeChipActive: {
     border: `1.5px solid ${PURPLE}`,
-    background: "#faf5ff",
+    background: "#f4faf8",
     color: PURPLE,
   },
 
@@ -976,7 +976,7 @@ const S = {
     fontSize: "14px", color: "#6b7280",
   },
   amenityCount: {
-    background: "#ede9fe", color: PURPLE,
+    background: "#e6f4f1", color: PURPLE,
     padding: "3px 10px", borderRadius: "20px",
     fontSize: "12px", fontWeight: 800,
   },
@@ -998,7 +998,7 @@ const S = {
   },
   amenityBtnOn: {
     border: `1.5px solid ${PURPLE}`,
-    background: "#faf5ff",
+    background: "#f4faf8",
     boxShadow: `0 0 0 3px rgba(108,43,217,0.08)`,
   },
   amenityIcon: { fontSize: "22px" },
@@ -1026,7 +1026,7 @@ const S = {
   findBtn: {
     padding: "11px 18px",
     borderRadius: "10px", border: "none",
-    background: `linear-gradient(135deg, ${PURPLE}, ${PURPLE2})`,
+    background: `${PURPLE}`,
     color: "white", fontWeight: 700,
     cursor: "pointer", fontSize: "14px",
     whiteSpace: "nowrap",
@@ -1089,7 +1089,7 @@ const S = {
     borderRadius: "14px",
     padding: "32px 20px",
     cursor: "pointer",
-    background: "#faf5ff",
+    background: "#f4faf8",
     transition: "background 0.15s",
   },
   uploadZoneSmall: {
@@ -1169,7 +1169,7 @@ const S = {
     padding: "13px",
     borderRadius: "12px",
     border: "none",
-    background: `linear-gradient(135deg, ${PURPLE}, ${PURPLE2})`,
+    background: `${PURPLE}`,
     color: "white",
     fontWeight: 800, fontSize: "15px",
     cursor: "pointer",
@@ -1182,9 +1182,9 @@ const S = {
   /* success */
   successPage: {
     minHeight: "100vh",
-    background: "linear-gradient(160deg,#f5f3ff,#ede9fe)",
+    background: "#f4faf8",
     display: "flex", alignItems: "center", justifyContent: "center",
-    fontFamily: "'Segoe UI', sans-serif", padding: "24px",
+    fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif", padding: "24px",
     boxSizing: "border-box",
   },
   successCard: {
@@ -1198,7 +1198,7 @@ const S = {
   successIcon: {
     width: "72px", height: "72px",
     borderRadius: "50%",
-    background: "linear-gradient(135deg,#ede9fe,#ddd6fe)",
+    background: "#e6f4f1",
     display: "flex", alignItems: "center", justifyContent: "center",
     fontSize: "36px",
   },
@@ -1235,7 +1235,7 @@ const S = {
     padding: "14px",
     borderRadius: "12px",
     border: "none",
-    background: `linear-gradient(135deg, ${PURPLE}, ${PURPLE2})`,
+    background: `${PURPLE}`,
     color: "white",
     fontWeight: 800, fontSize: "15px",
     cursor: "pointer",

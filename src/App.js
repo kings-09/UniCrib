@@ -7,6 +7,10 @@ import AddProperty from "./pages/AddProperty";
 import Dashboard from "./pages/Dashboard";
 import Payment from "./pages/Payment";
 
+// Module-level constants keep array identity stable across renders.
+const ROLES_STUDENT = [1];
+const ROLES_LANDLORD = [2];
+
 function App() {
   return (
     <BrowserRouter>
@@ -16,11 +20,11 @@ function App() {
         <Route path="/Signup"  element={<Signup />} />
 
         <Route path="/add-property" element={
-          <ProtectedRoute><AddProperty /></ProtectedRoute>
+          <ProtectedRoute allowedRoles={ROLES_LANDLORD}><AddProperty /></ProtectedRoute>
         } />
 
         <Route path="/payment/:bookingId" element={
-          <ProtectedRoute><Payment /></ProtectedRoute>
+          <ProtectedRoute allowedRoles={ROLES_STUDENT}><Payment /></ProtectedRoute>
         } />
 
         <Route path="/dashboard" element={
